@@ -2,28 +2,32 @@
 import TextSlider from "../components/TextSlider.astro";
 ---
 
-<dialog id="site-menu-dialog" class="anchored-panel" aria-label="전체 메뉴">
- <button id="site-menu-close" type="button" aria-label="메뉴 닫기" class="anchored-panel-close">
+<dialog id="site-menu-dialog" class="site-nav" aria-label="사이트 메뉴" transition:persist>
+ <a href="/" class="site-nav-logo">
+  <img id="site-logo" src="/images/logo.png" alt="HAUSOFMATTERS" />
+ </a>
+
+ <button id="site-menu-close" type="button" aria-label="메뉴 닫기" class="site-nav-close">
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round">
    <path d="M2 2l12 12M14 2 2 14" />
   </svg>
  </button>
 
- <ul class="site-menu-links">
-  <li class="site-menu-item">
+ <ul class="site-nav-links">
+  <li class="site-nav-item">
    <a href="/magazine/" data-astro-prefetch><TextSlider content="Magazine" /></a>
-   <ul class="site-menu-sublinks">
+   <ul class="site-nav-sublinks">
     <li>
-     <a href="/magazine/hom" data-astro-prefetch>HOM <span class="site-menu-subtext">국내힙합매거진</span></a>
+     <a href="/magazine/hom" data-astro-prefetch>HOM <span class="site-nav-subtext">국내힙합매거진</span></a>
     </li>
     <li>
-     <a href="/magazine/w-hom" data-astro-prefetch>w/HOM <span class="site-menu-subtext">해외힙합매거진</span></a>
+     <a href="/magazine/w-hom" data-astro-prefetch>w/HOM <span class="site-nav-subtext">해외힙합매거진</span></a>
     </li>
    </ul>
   </li>
-  <li class="site-menu-item">
+  <li class="site-nav-item">
    <a href="/albums/" data-astro-prefetch><TextSlider content="Album" /></a>
-   <ul class="site-menu-sublinks">
+   <ul class="site-nav-sublinks">
     <li>
      <a href="/albums/hom" data-astro-prefetch>국내리뷰</a>
     </li>
@@ -43,18 +47,66 @@ import TextSlider from "../components/TextSlider.astro";
   </li>
  </ul>
 
- <div class="site-menu-utility">
+ <div class="site-nav-utility">
+  <button id="theme-toggle" aria-label="다크모드 전환" class="text-btn theme-toggle theme-toggle-btn">
+   <TextSlider content="Dark" />
+  </button>
+  <button
+   id="search-open-btn"
+   aria-label="검색"
+   aria-haspopup="dialog"
+   aria-controls="search-dialog"
+   aria-expanded="false"
+   class="text-btn search-btn"
+  >
+   <TextSlider content="Search" />
+  </button>
   <a href="https://www.instagram.com/hausofmatters/" target="_blank" rel="noopener noreferrer" class="text-btn">Instagram</a>
-  <a href="/about/#contact-intro" data-astro-prefetch class="text-btn">Contact</a>
  </div>
 </dialog>
 
 <style>
- dialog#site-menu-dialog[open] {
+ dialog.site-nav {
+  border: 0;
+  margin: 0;
+  padding: 1.5rem;
   gap: 1rem;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--info-font);
+  overflow-y: auto;
  }
 
- .site-menu-links {
+ .site-nav-logo {
+  display: inline-flex;
+  align-items: center;
+ }
+
+ .site-nav-logo img {
+  display: block;
+  height: 1.05rem;
+  width: auto;
+ }
+
+ .site-nav-close {
+  display: none;
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.25s;
+  padding: 0.25rem;
+ }
+
+ .site-nav-close:hover {
+  opacity: 1;
+ }
+
+ .site-nav-links {
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -63,18 +115,18 @@ import TextSlider from "../components/TextSlider.astro";
   padding: 0;
  }
 
- .site-menu-links a {
+ .site-nav-links a {
   font-size: var(--font-size-base);
+  font-weight: 400;
   text-decoration: underline;
   text-underline-position: under;
  }
 
- .site-menu-links a.current {
-  font-weight: 400;
+ .site-nav-links a.current {
   text-decoration-thickness: 2px;
  }
 
- .site-menu-sublinks {
+ .site-nav-sublinks {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -83,24 +135,25 @@ import TextSlider from "../components/TextSlider.astro";
   padding: 0 0 0 1rem;
  }
 
- .site-menu-sublinks a {
+ .site-nav-sublinks a {
   font-size: var(--font-size-s);
   text-decoration: none;
   opacity: 0.8;
  }
 
- .site-menu-sublinks a.current {
+ .site-nav-sublinks a.current {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-position: under;
   opacity: 1;
  }
 
- .site-menu-subtext {
+ .site-nav-subtext {
   opacity: 1;
  }
 
- .site-menu-utility {
+ .site-nav-utility {
+  margin-top: auto;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -109,8 +162,56 @@ import TextSlider from "../components/TextSlider.astro";
   border-top: 1px solid var(--border-color);
  }
 
- .site-menu-utility a {
+ .site-nav-utility a {
   text-decoration: none;
+ }
+
+ /* Desktop: permanent fixed left sidebar, no open/close concept */
+ @media (min-width: 769px) {
+  dialog.site-nav {
+   display: flex !important;
+   flex-direction: column;
+   position: fixed;
+   inset: 0 auto 0 0;
+   width: var(--sidebar-width);
+   max-width: none;
+   max-height: none;
+   height: 100vh;
+   z-index: 100;
+   border-right: 1px solid var(--border-color);
+  }
+ }
+
+ /* Mobile: full-screen overlay toggled by the Menu button */
+ @media (max-width: 768px) {
+  dialog.site-nav {
+   display: none;
+  }
+
+  dialog.site-nav[open] {
+   display: flex;
+   flex-direction: column;
+   position: fixed;
+   inset: 0;
+   width: 100vw;
+   max-width: none;
+   height: 100vh;
+   max-height: none;
+   z-index: 200;
+  }
+
+  dialog.site-nav::backdrop {
+   background: color-mix(in srgb, var(--color-text) 10%, transparent);
+  }
+
+  .site-nav-close {
+   display: flex;
+   align-items: center;
+  }
+
+  .site-nav-logo {
+   margin-right: 2rem;
+  }
  }
 </style>
 
@@ -128,11 +229,8 @@ import TextSlider from "../components/TextSlider.astro";
   prev?.abort();
   (btn as any).__siteMenuAC = ac;
 
-  const isMobile = () => window.matchMedia("(max-width: 768px)").matches;
-
   function open() {
-   if (isMobile()) dialog!.showModal();
-   else dialog!.show();
+   dialog!.showModal();
    btn!.setAttribute("aria-expanded", "true");
    closeBtn?.focus();
   }
@@ -161,17 +259,6 @@ import TextSlider from "../components/TextSlider.astro";
 
   closeBtn?.addEventListener("click", close, { signal: sig });
 
-  document.addEventListener(
-   "click",
-   e => {
-    if (!dialog!.open || isMobile()) return;
-    const target = e.target as Node;
-    if (dialog!.contains(target) || btn!.contains(target)) return;
-    close();
-   },
-   { signal: sig }
-  );
-
   dialog.addEventListener(
    "click",
    e => {
@@ -191,7 +278,200 @@ import TextSlider from "../components/TextSlider.astro";
   dialog.querySelectorAll("a[href]").forEach(a => {
    a.addEventListener("click", close, { signal: sig });
   });
+
+  // On mobile, opening Search from inside the nav overlay should replace
+  // it rather than stack a second overlay on top.
+  const searchOpenBtn = document.getElementById("search-open-btn");
+  searchOpenBtn?.addEventListener(
+   "click",
+   () => {
+    if (window.matchMedia("(max-width: 768px)").matches && dialog!.open) close();
+   },
+   { signal: sig }
+  );
+ }
+
+ function stripTrailingSlash(p: string) {
+  return p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p;
+ }
+
+ function initActiveLinks() {
+  const path = stripTrailingSlash(window.location.pathname);
+  document.querySelectorAll(".site-nav-links a[href]").forEach(a => {
+   const href = a.getAttribute("href");
+   if (!href || href === "/") return;
+   const hrefPath = stripTrailingSlash(href);
+   const isCurrent = path === hrefPath || path.startsWith(hrefPath + "/");
+   a.classList.toggle("current", isCurrent);
+   if (isCurrent) a.setAttribute("aria-current", "page");
+   else a.removeAttribute("aria-current");
+  });
+ }
+
+ function initTheme() {
+  const btns = Array.from(document.querySelectorAll<HTMLElement>(".theme-toggle-btn"));
+  if (btns.length === 0) return;
+
+  const getEffective = () =>
+   document.documentElement.getAttribute("data-theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
+  const syncLabels = (theme: string) => {
+   btns.forEach(btn => {
+    const inner = btn.querySelector(".oh__inner");
+    if (inner) inner.textContent = theme === "dark" ? "Light" : "Dark";
+   });
+  };
+
+  const apply = (theme: string) => {
+   document.documentElement.setAttribute("data-theme", theme);
+   localStorage.setItem("theme", theme);
+   syncLabels(theme);
+   const logo = document.getElementById("site-logo") as HTMLImageElement | null;
+   if (logo) logo.src = theme === "dark" ? "/images/logo-w.png" : "/images/logo.png";
+
+   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+   if (themeColorMeta) themeColorMeta.setAttribute("content", theme === "dark" ? "#020202" : "#ffffff");
+  };
+
+  const initial = getEffective();
+  syncLabels(initial);
+  const logoInit = document.getElementById("site-logo") as HTMLImageElement | null;
+  if (logoInit) logoInit.src = initial === "dark" ? "/images/logo-w.png" : "/images/logo.png";
+
+  btns.forEach(btn => {
+   if (btn.dataset.initialized) return;
+   btn.dataset.initialized = "true";
+   btn.addEventListener("click", () => {
+    apply(getEffective() === "dark" ? "light" : "dark");
+   });
+  });
+ }
+
+ if (!(window as any).__searchCache) {
+  (window as any).__searchCache = { index: [] as any[], loaded: false, promise: null as Promise<void> | null };
+ }
+ const searchCache = (window as any).__searchCache as { index: any[]; loaded: boolean; promise: Promise<void> | null };
+
+ function loadSearchIndex(): Promise<void> {
+  if (searchCache.loaded) return Promise.resolve();
+  if (searchCache.promise) return searchCache.promise;
+  searchCache.promise = fetch("/search-index.json")
+   .then(r => r.json())
+   .then(data => {
+    searchCache.index = data;
+    searchCache.loaded = true;
+   });
+  return searchCache.promise;
+ }
+
+ function initSearch() {
+  const openBtn = document.getElementById("search-open-btn");
+  const dialog = document.getElementById("search-dialog") as HTMLDialogElement | null;
+  const input = document.getElementById("search-input") as HTMLInputElement | null;
+  const closeBtn = document.getElementById("close-dialog");
+  const form = document.getElementById("search-form");
+  const hint = document.getElementById("search-hint");
+  const suggestions = document.getElementById("search-suggestions");
+
+  if (!openBtn || !dialog || !input) return;
+
+  const ac = new AbortController();
+  const sig = ac.signal;
+  const prev = (openBtn as any).__searchAC as AbortController | undefined;
+  prev?.abort();
+  (openBtn as any).__searchAC = ac;
+
+  function openDialog() {
+   dialog!.showModal();
+   openBtn!.setAttribute("aria-expanded", "true");
+   input!.value = "";
+   hint!.textContent = "";
+   hint!.classList.remove("search-hint--emphasized");
+   suggestions?.classList.remove("suggestions-hidden", "suggestions-expanded");
+   setTimeout(() => input!.focus(), 50);
+  }
+
+  function closeDialog() {
+   dialog!.close();
+  }
+
+  dialog.addEventListener(
+   "close",
+   () => {
+    openBtn!.setAttribute("aria-expanded", "false");
+   },
+   { signal: sig }
+  );
+
+  openBtn.addEventListener("click", openDialog, { signal: sig });
+  closeBtn?.addEventListener("click", closeDialog, { signal: sig });
+
+  dialog.addEventListener(
+   "click",
+   e => {
+    if (e.target === dialog) closeDialog();
+   },
+   { signal: sig }
+  );
+
+  let debounce: ReturnType<typeof setTimeout>;
+  input.addEventListener(
+   "input",
+   () => {
+    clearTimeout(debounce);
+    const submitBtn = document.getElementById("search-submit");
+    const q = input!.value.trim();
+
+    if (!q) {
+     hint!.textContent = "";
+     hint!.classList.remove("search-hint--emphasized");
+     submitBtn?.classList.remove("has-results");
+     suggestions?.classList.remove("suggestions-hidden", "suggestions-expanded");
+     return;
+    }
+
+    debounce = setTimeout(async () => {
+     await loadSearchIndex();
+     const lower = q.toLowerCase();
+     const count = searchCache.index.filter((item: any) => {
+      if (item.displayTitle.toLowerCase().includes(lower)) return true;
+      return Object.values(item.fields as Record<string, string>).some(v => v.toLowerCase().includes(lower));
+     }).length;
+     submitBtn?.classList.toggle("has-results", count > 0);
+
+     if (count > 0) {
+      hint!.textContent = `${count} result${count > 1 ? "s" : ""}`;
+      hint!.classList.remove("search-hint--emphasized");
+      suggestions?.classList.add("suggestions-hidden");
+      suggestions?.classList.remove("suggestions-expanded");
+     } else {
+      hint!.textContent = "검색결과가 없습니다";
+      hint!.classList.add("search-hint--emphasized");
+      suggestions?.classList.remove("suggestions-hidden");
+      suggestions?.classList.add("suggestions-expanded");
+     }
+    }, 100);
+   },
+   { signal: sig }
+  );
+
+  form?.addEventListener(
+   "submit",
+   e => {
+    e.preventDefault();
+    const q = input!.value.trim();
+    if (!q) return;
+    closeDialog();
+    window.location.href = `/search?q=${encodeURIComponent(q)}`;
+   },
+   { signal: sig }
+  );
+
+  loadSearchIndex();
  }
 
  document.addEventListener("astro:page-load", initSiteMenu);
+ document.addEventListener("astro:page-load", initActiveLinks);
+ document.addEventListener("astro:page-load", initTheme);
+ document.addEventListener("astro:page-load", initSearch);
 </script>
