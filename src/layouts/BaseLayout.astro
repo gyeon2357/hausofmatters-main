@@ -33,6 +33,8 @@ const currentPage = Astro.url.pathname.replace(/\/$/, "").split("/").pop() || "h
    }
   </script>
 
+  <link rel="preload" as="image" href="/images/logo-gif.webp" fetchpriority="high" />
+
   <SEO
    title={title}
    description={description}
