@@ -8,8 +8,6 @@ import Flipbook from "../../components/Flipbook.astro";
 
 import Share from "../../components/Share.astro";
 import RelatedGrid from "../../components/RelatedGrid.astro";
-import fs from "node:fs";
-import path from "node:path";
 
 export async function getStaticPaths() {
  const issues = await getCollection("magazine");
@@ -106,17 +104,7 @@ function renderToc(text: string): string {
  return out.map(l => (l === "" ? "<br>" : l + "<br>")).join("\n");
 }
 
-function readBody(id: string): string {
- try {
-  const fp = path.resolve(`./src/data/magazine/${id}.md`);
-  const raw = fs.readFileSync(fp, "utf8");
-  return raw.replace(/^---[\s\S]*?---/, "").trim();
- } catch {
-  return "";
- }
-}
-
-const rawToc = issue.data.toc || readBody(id);
+const rawToc = issue.data.toc;
 const tocHtml = rawToc ? renderToc(rawToc) : "";
 ---
 

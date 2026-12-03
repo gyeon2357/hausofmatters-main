@@ -24,10 +24,10 @@ export const GET: APIRoute = async () => {
 
  const index: SearchItem[] = [];
 
- // 매거진/앨범/인터뷰 .md 본문 텍스트 추출 헬퍼
+ // 앨범/인터뷰 .mdoc 본문 텍스트 추출 헬퍼
  function readBodyText(collection: string, id: string): string {
   try {
-   const filePath = path.resolve(`./src/data/${collection}/${id}.md`);
+   const filePath = path.resolve(`./src/data/${collection}/${id}.mdoc`);
    const raw = fs.readFileSync(filePath, "utf8");
    const body = raw.replace(/^---[\s\S]*?---/, "").trim();
    return body
@@ -92,8 +92,7 @@ export const GET: APIRoute = async () => {
   fields["Title"] = displayTitle;
 
   // 본문 내용 (아티스트명, 앨범명 등) 검색 가능하게
-  // toc 프론트매터 필드 우선, 없으면 파일 본문에서 읽기
-  const tocText = issue.data.toc || readBodyText("magazine", id);
+  const tocText = issue.data.toc;
   if (tocText) fields["Content"] = tocText.replace(/\*\*(.+?)\*\*/g, '$1').replace(/\*(.+?)\*/g, '$1');
 
   const image = issue.data.image?.src ?? `/images/magazine/thumb/${id}.jpg`;

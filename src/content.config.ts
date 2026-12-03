@@ -15,12 +15,12 @@ const artists = defineCollection({
 });
 
 const magazine = defineCollection({
- loader: glob({ pattern: "**/*.md", base: "./src/data/magazine" }),
+ loader: glob({ pattern: "**/*.yaml", base: "./src/data/magazine" }),
  schema: z.object({
   title: z.string().optional(),
   slug: z.string().optional(),
   pdfPath: z.string(),
-  date: z.date(),
+  date: z.coerce.date(),
   category: z.enum(["hom", "w-hom", "special"]).default("hom"),
   image: z.object({
    src: z.string(),
@@ -31,14 +31,14 @@ const magazine = defineCollection({
 });
 
 const albums = defineCollection({
- loader: glob({ pattern: "**/*.md", base: "./src/data/albums" }),
+ loader: glob({ pattern: "**/*.mdoc", base: "./src/data/albums" }),
  schema: z.object({
   name: z.string(),
   image: z.object({
    src: z.string(),
    alt: z.string().optional(),
   }).optional(),
-  release: z.date(),
+  release: z.coerce.date(),
   tracks: z.string(),
   artist: z.string().optional(),
   category: z.enum(["hom", "w-hom"]).default("hom"),
@@ -50,10 +50,10 @@ const albums = defineCollection({
 });
 
 const interview = defineCollection({
- loader: glob({ pattern: "**/*.md", base: "./src/data/interview" }),
+ loader: glob({ pattern: "**/*.mdoc", base: "./src/data/interview" }),
  schema: z.object({
   artist: z.string().optional(),
-  date: z.date(),
+  date: z.coerce.date(),
   published: z.boolean().default(true),
   coverImage: z.object({
    src: z.string(),
@@ -63,10 +63,10 @@ const interview = defineCollection({
 });
 
 const feature = defineCollection({
- loader: glob({ pattern: "**/*.md", base: "./src/data/feature" }),
+ loader: glob({ pattern: "**/*.mdoc", base: "./src/data/feature" }),
  schema: z.object({
   artist: z.string().optional(),
-  date: z.date(),
+  date: z.coerce.date(),
   category: z.string(),
   tags: z.array(z.string()).optional(),
   coverImage: z.object({

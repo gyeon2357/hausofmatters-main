@@ -3,21 +3,26 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "dev": "tinacms dev -c \"astro dev\"",
-    "start": "tinacms dev -c \"astro dev\"",
-    "build": "tinacms build --skip-cloud-checks && astro check && astro build",
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro check && astro build",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/markdoc": "^0.12.11",
+    "@astrojs/react": "^4.2.1",
     "@astrojs/sitemap": "^3.2.1",
-    "@tinacms/cli": "latest",
+    "@astrojs/vercel": "^9.0.5",
+    "@keystatic/astro": "latest",
+    "@keystatic/core": "latest",
     "astro": "^5.3.0",
     "astro-seo": "^0.8.4",
     "gsap": "^3.12.5",
     "imagesloaded": "^5.0.0",
     "lenis": "^1.1.17",
-    "tinacms": "latest"
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "@types/imagesloaded": "^4.1.6",
