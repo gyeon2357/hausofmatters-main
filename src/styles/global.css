@@ -18,6 +18,30 @@
  }
 }
 
+/* Sprite-sheet logo animation (118 frames, 128px each) */
+.animated-logo {
+ display: inline-block;
+ width: 2.25rem;
+ height: 2.25rem;
+ background: url("/images/logo-gif.png") no-repeat 0 0;
+ background-size: 11800%;
+ animation: logo-spin 2.5s infinite steps(117);
+}
+
+[data-theme="dark"] .animated-logo {
+ filter: invert(1);
+}
+
+@keyframes logo-spin {
+ 0%,
+ 50% {
+  background-position: 0%;
+ }
+ 100% {
+  background-position: 100%;
+ }
+}
+
 @font-face {
  font-family: "Arial Narrow";
  src:

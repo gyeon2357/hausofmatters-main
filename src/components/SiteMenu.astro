@@ -2,10 +2,8 @@
 import TextSlider from "../components/TextSlider.astro";
 ---
 
-<dialog id="site-menu-dialog" class="site-nav" aria-label="사이트 메뉴" transition:persist>
- <a href="/" class="site-nav-logo">
-  <img id="site-logo" src="/images/logo.png" alt="HAUSOFMATTERS" />
- </a>
+<dialog id="site-menu-dialog" class="site-nav" aria-label="사이트 메뉴" transition:persist="site-nav" transition:name="site-nav">
+ <a href="/" class="site-nav-logo animated-logo" aria-label="HAUSOFMATTERS 메인으로" transition:persist="site-logo" transition:name="site-logo"></a>
 
  <button id="site-menu-close" type="button" aria-label="메뉴 닫기" class="site-nav-close">
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round">
@@ -57,7 +55,7 @@ import TextSlider from "../components/TextSlider.astro";
    aria-haspopup="dialog"
    aria-controls="search-dialog"
    aria-expanded="false"
-   class="text-btn search-btn"
+   class="text-btn search-btn search-trigger"
   >
    <TextSlider content="Search" />
   </button>
@@ -80,12 +78,7 @@ import TextSlider from "../components/TextSlider.astro";
  .site-nav-logo {
   display: inline-flex;
   align-items: center;
- }
-
- .site-nav-logo img {
-  display: block;
-  height: 1.05rem;
-  width: auto;
+  flex-shrink: 0;
  }
 
  .site-nav-close {
@@ -178,7 +171,6 @@ import TextSlider from "../components/TextSlider.astro";
    max-height: none;
    height: 100vh;
    z-index: 100;
-   border-right: 1px solid var(--border-color);
   }
  }
 
@@ -229,21 +221,33 @@ import TextSlider from "../components/TextSlider.astro";
   prev?.abort();
   (btn as any).__siteMenuAC = ac;
 
-  function open() {
+  const isDesktop = () => window.matchMedia("(min-width: 769px)").matches;
+
+  // Desktop has no open/close concept, but the dialog still needs to be
+  // genuinely opened via the DOM API (not just forced visible with CSS) -
+  // otherwise WebKit can fail to register the first click/tap on elements
+  // inside a <dialog> that was never actually shown.
+  function syncDesktopOpen() {
+   if (isDesktop() && !dialog!.open) dialog!.show();
+  }
+
+  function openMobile() {
+   if (dialog!.open) dialog!.close();
    dialog!.showModal();
    btn!.setAttribute("aria-expanded", "true");
    closeBtn?.focus();
   }
 
-  function close() {
+  function closeMobile() {
    dialog!.close();
+   syncDesktopOpen();
   }
 
   dialog.addEventListener(
    "close",
    () => {
     btn!.setAttribute("aria-expanded", "false");
-    btn!.focus();
+    if (!isDesktop()) btn!.focus();
    },
    { signal: sig }
   );
@@ -251,18 +255,19 @@ import TextSlider from "../components/TextSlider.astro";
   btn.addEventListener(
    "click",
    () => {
-    if (dialog!.open) close();
-    else open();
+    if (isDesktop()) return;
+    if (dialog!.open) closeMobile();
+    else openMobile();
    },
    { signal: sig }
   );
 
-  closeBtn?.addEventListener("click", close, { signal: sig });
+  closeBtn?.addEventListener("click", closeMobile, { signal: sig });
 
   dialog.addEventListener(
    "click",
    e => {
-    if (e.target === dialog) close();
+    if (e.target === dialog && !isDesktop()) closeMobile();
    },
    { signal: sig }
   );
@@ -270,25 +275,35 @@ import TextSlider from "../components/TextSlider.astro";
   document.addEventListener(
    "keydown",
    e => {
-    if (e.key === "Escape" && dialog!.open) close();
+    if (e.key === "Escape" && dialog!.open && !isDesktop()) closeMobile();
    },
    { signal: sig }
   );
 
   dialog.querySelectorAll("a[href]").forEach(a => {
-   a.addEventListener("click", close, { signal: sig });
+   a.addEventListener(
+    "click",
+    () => {
+     if (!isDesktop()) closeMobile();
+    },
+    { signal: sig }
+   );
   });
 
-  // On mobile, opening Search from inside the nav overlay should replace
-  // it rather than stack a second overlay on top.
-  const searchOpenBtn = document.getElementById("search-open-btn");
-  searchOpenBtn?.addEventListener(
-   "click",
-   () => {
-    if (window.matchMedia("(max-width: 768px)").matches && dialog!.open) close();
-   },
-   { signal: sig }
-  );
+  // On mobile, opening Search should replace the nav overlay rather than
+  // stack a second overlay on top of it.
+  document.querySelectorAll(".search-trigger").forEach(b => {
+   b.addEventListener(
+    "click",
+    () => {
+     if (!isDesktop() && dialog!.open) closeMobile();
+    },
+    { signal: sig }
+   );
+  });
+
+  syncDesktopOpen();
+  window.addEventListener("resize", syncDesktopOpen, { signal: sig });
  }
 
  function stripTrailingSlash(p: string) {
@@ -326,8 +341,6 @@ import TextSlider from "../components/TextSlider.astro";
    document.documentElement.setAttribute("data-theme", theme);
    localStorage.setItem("theme", theme);
    syncLabels(theme);
-   const logo = document.getElementById("site-logo") as HTMLImageElement | null;
-   if (logo) logo.src = theme === "dark" ? "/images/logo-w.png" : "/images/logo.png";
 
    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
    if (themeColorMeta) themeColorMeta.setAttribute("content", theme === "dark" ? "#020202" : "#ffffff");
@@ -335,8 +348,6 @@ import TextSlider from "../components/TextSlider.astro";
 
   const initial = getEffective();
   syncLabels(initial);
-  const logoInit = document.getElementById("site-logo") as HTMLImageElement | null;
-  if (logoInit) logoInit.src = initial === "dark" ? "/images/logo-w.png" : "/images/logo.png";
 
   btns.forEach(btn => {
    if (btn.dataset.initialized) return;
@@ -365,7 +376,7 @@ import TextSlider from "../components/TextSlider.astro";
  }
 
  function initSearch() {
-  const openBtn = document.getElementById("search-open-btn");
+  const openBtns = Array.from(document.querySelectorAll<HTMLElement>(".search-trigger"));
   const dialog = document.getElementById("search-dialog") as HTMLDialogElement | null;
   const input = document.getElementById("search-input") as HTMLInputElement | null;
   const closeBtn = document.getElementById("close-dialog");
@@ -373,17 +384,17 @@ import TextSlider from "../components/TextSlider.astro";
   const hint = document.getElementById("search-hint");
   const suggestions = document.getElementById("search-suggestions");
 
-  if (!openBtn || !dialog || !input) return;
+  if (openBtns.length === 0 || !dialog || !input) return;
 
   const ac = new AbortController();
   const sig = ac.signal;
-  const prev = (openBtn as any).__searchAC as AbortController | undefined;
+  const prev = (dialog as any).__searchAC as AbortController | undefined;
   prev?.abort();
-  (openBtn as any).__searchAC = ac;
+  (dialog as any).__searchAC = ac;
 
   function openDialog() {
    dialog!.showModal();
-   openBtn!.setAttribute("aria-expanded", "true");
+   openBtns.forEach(b => b.setAttribute("aria-expanded", "true"));
    input!.value = "";
    hint!.textContent = "";
    hint!.classList.remove("search-hint--emphasized");
@@ -398,12 +409,12 @@ import TextSlider from "../components/TextSlider.astro";
   dialog.addEventListener(
    "close",
    () => {
-    openBtn!.setAttribute("aria-expanded", "false");
+    openBtns.forEach(b => b.setAttribute("aria-expanded", "false"));
    },
    { signal: sig }
   );
 
-  openBtn.addEventListener("click", openDialog, { signal: sig });
+  openBtns.forEach(b => b.addEventListener("click", openDialog, { signal: sig }));
   closeBtn?.addEventListener("click", closeDialog, { signal: sig });
 
   dialog.addEventListener(

@@ -4,6 +4,35 @@ import Search from "../components/Search.astro";
 import SiteMenu from "../components/SiteMenu.astro";
 ---
 
+<nav class="mobile-topbar" aria-label="모바일 상단 메뉴" transition:persist="mobile-topbar" transition:name="mobile-topbar">
+ <div class="mobile-topbar-row">
+  <a href="/" class="animated-logo mobile-topbar-logo" aria-label="HAUSOFMATTERS 메인으로"></a>
+  <div class="mobile-topbar-actions">
+   <button type="button" class="text-btn theme-toggle theme-toggle-btn" aria-label="다크모드 전환">
+    <TextSlider content="Dark" />
+   </button>
+   <button
+    type="button"
+    class="text-btn search-trigger"
+    aria-label="검색"
+    aria-haspopup="dialog"
+    aria-controls="search-dialog"
+    aria-expanded="false"
+   >
+    <TextSlider content="Search" />
+   </button>
+  </div>
+ </div>
+
+ <ul class="mobile-topbar-links">
+  <li><a href="/magazine/" data-astro-prefetch>Magazine</a></li>
+  <li><a href="/albums/" data-astro-prefetch>Album</a></li>
+  <li><a href="/interview/" data-astro-prefetch>Interview</a></li>
+  <li><a href="/feature/" data-astro-prefetch>Feature</a></li>
+  <li><a href="/about/" data-astro-prefetch>About</a></li>
+ </ul>
+</nav>
+
 <button
  id="site-menu-open"
  aria-label="전체 메뉴 열기"
@@ -17,13 +46,24 @@ import SiteMenu from "../components/SiteMenu.astro";
 </button>
 
 <style>
+ .mobile-topbar {
+  display: none;
+ }
+
  .mobile-menu-btn {
   position: fixed;
   top: 1rem;
   right: 1rem;
   z-index: 150;
   font-family: var(--info-font);
-  background: var(--color-bg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+ }
+
+ :global(html.scrolled-past-hero) .mobile-menu-btn {
+  opacity: 1;
+  pointer-events: auto;
  }
 
  @media (min-width: 769px) {
@@ -31,7 +71,104 @@ import SiteMenu from "../components/SiteMenu.astro";
    display: none;
   }
  }
+
+ @media (max-width: 768px) {
+  .mobile-topbar {
+   display: block;
+   position: relative;
+   z-index: 140;
+   padding: 1rem;
+   background: var(--color-bg);
+   color: var(--color-text);
+   font-family: var(--info-font);
+  }
+
+  :global(html.scrolled-past-hero) .mobile-topbar {
+   display: none;
+  }
+
+  .mobile-topbar-row {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 1rem;
+  }
+
+  .mobile-topbar-logo {
+   width: 1.75rem;
+   height: 1.75rem;
+  }
+
+  .mobile-topbar-actions {
+   display: flex;
+   align-items: center;
+   gap: 1rem;
+  }
+
+  .mobile-topbar-links {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 0.75rem 1rem;
+   list-style: none;
+   margin: 0.75rem 0 0;
+   padding: 0;
+  }
+
+  .mobile-topbar-links a {
+   font-size: var(--font-size-s);
+   text-decoration: underline;
+   text-underline-position: under;
+  }
+
+  .mobile-topbar-links a.current {
+   text-decoration-thickness: 2px;
+  }
+ }
 </style>
+
+<script>
+ function initScrollNav() {
+  const html = document.documentElement;
+  const ac = new AbortController();
+  const prev = (html as any).__scrollNavAC as AbortController | undefined;
+  prev?.abort();
+  (html as any).__scrollNavAC = ac;
+
+  // Smooth-scroll (Lenis) momentum can make window.scrollY jitter back and
+  // forth across the raw threshold on every scroll tick, which would make
+  // the class above flip on/off rapidly instead of settling. A hysteresis
+  // gap (enter above 1x viewport height, exit only below 0.85x) absorbs
+  // that jitter.
+  function sync() {
+   const vh = window.innerHeight;
+   const y = window.scrollY;
+   if (y > vh) html.classList.add("scrolled-past-hero");
+   else if (y < vh * 0.85) html.classList.remove("scrolled-past-hero");
+  }
+
+  sync();
+  window.addEventListener("scroll", sync, { passive: true, signal: ac.signal });
+  window.addEventListener("resize", sync, { signal: ac.signal });
+ }
+
+ function stripTrailingSlash(p: string) {
+  return p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p;
+ }
+
+ function initMobileTopbarActiveLinks() {
+  const path = stripTrailingSlash(window.location.pathname);
+  document.querySelectorAll(".mobile-topbar-links a[href]").forEach(a => {
+   const href = a.getAttribute("href");
+   if (!href || href === "/") return;
+   const hrefPath = stripTrailingSlash(href);
+   const isCurrent = path === hrefPath || path.startsWith(hrefPath + "/");
+   a.classList.toggle("current", isCurrent);
+  });
+ }
+
+ document.addEventListener("astro:page-load", initScrollNav);
+ document.addEventListener("astro:page-load", initMobileTopbarActiveLinks);
+</script>
 
 <Search />
 <SiteMenu />
