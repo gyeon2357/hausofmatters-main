@@ -1,0 +1,13 @@
+---
+// Markdoc's default paragraph node wraps every standalone image in a <p>,
+// and <p> only accepts phrasing content - a <figure> in there gets the <p>
+// auto-closed by the browser's HTML parser, adding stray empty paragraphs.
+// Using inline-level tags here (styled as blocks) keeps the markup valid.
+const { src, alt, title } = Astro.props;
+const caption = title || alt;
+---
+
+<span class="content-figure">
+ <img src={src} alt={alt ?? ""} loading="lazy" />
+ {caption && <span class="content-figure-caption">{caption}</span>}
+</span>

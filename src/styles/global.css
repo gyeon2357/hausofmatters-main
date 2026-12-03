@@ -119,6 +119,7 @@
  --btn-padding: 0.35em 0.9em;
  --sidebar-width: 220px;
  --mobile-topbar-h: 5.75rem;
+ --banner-h: 0px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -219,13 +220,15 @@ main > * {
 @media (min-width: 769px) {
  body {
   padding-left: var(--sidebar-width);
+  padding-top: var(--banner-h);
  }
 }
 
-/* Mobile: reserve space for the fixed top bar */
+/* Mobile: reserve space for the fixed top bar (and the announcement banner
+   above it, on the pages where one is present) */
 @media (max-width: 768px) {
  body {
-  padding-top: var(--mobile-topbar-h);
+  padding-top: calc(var(--mobile-topbar-h) + var(--banner-h));
  }
 }
 
@@ -356,6 +359,30 @@ figure.video-embed iframe {
  width: 100%;
  aspect-ratio: 16 / 9;
  border: none;
+}
+
+/* Images + captions inside rendered body content (interview, feature,
+   album review) - same spacing and type size everywhere. Rendered as
+   inline-level tags (styled as blocks) so the markup stays valid when
+   Markdoc wraps a standalone image in a <p>. */
+.content-figure {
+ display: block;
+ margin: 1.5rem 0;
+}
+
+.content-figure img {
+ display: block;
+ width: 100%;
+ height: auto;
+}
+
+.content-figure-caption {
+ display: block;
+ margin-top: 0.5rem;
+ font-size: var(--font-size-xs);
+ color: var(--color-text-alt);
+ text-align: center;
+ line-height: 1.4;
 }
 
 .hidden {

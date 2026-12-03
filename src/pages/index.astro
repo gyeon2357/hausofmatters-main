@@ -72,6 +72,10 @@ const whomCards = sorted
 <BaseLayout title={title}>
  <h1 class="sr-only">Hausofmatters</h1>
 
+ <section class="hero full-bleed">
+  <img class="hero-img" src="/images/hero/main.jpg" alt="HAUSOFMATTERS" />
+ </section>
+
  <section class="latest-magazine">
   <div class="section-header">
    <h2>Latest Magazine</h2>
@@ -141,6 +145,20 @@ const whomCards = sorted
 </BaseLayout>
 
 <style>
+ .hero {
+  height: 100vh;
+  margin-bottom: 4rem;
+  overflow: hidden;
+  background: var(--color-placeholder);
+ }
+
+ .hero-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+ }
+
  .featured-albums {
   margin: 4rem 0;
  }

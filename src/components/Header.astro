@@ -53,7 +53,7 @@ import SiteMenu from "../components/SiteMenu.astro";
   .mobile-topbar {
    display: block;
    position: fixed;
-   top: 0;
+   top: var(--banner-h);
    left: 0;
    right: 0;
    z-index: 140;
@@ -122,6 +122,11 @@ import SiteMenu from "../components/SiteMenu.astro";
   document.documentElement.style.setProperty("--mobile-topbar-h", isMobile ? `${bar.offsetHeight}px` : "0px");
  }
 
+ function syncBannerHeight() {
+  const banner = document.getElementById("announcement-banner");
+  document.documentElement.style.setProperty("--banner-h", banner ? `${banner.offsetHeight}px` : "0px");
+ }
+
  function initMobileTopbar() {
   const html = document.documentElement;
   const ac = new AbortController();
@@ -129,7 +134,9 @@ import SiteMenu from "../components/SiteMenu.astro";
   prev?.abort();
   (html as any).__mobileTopbarAC = ac;
 
+  syncBannerHeight();
   syncMobileTopbarHeight();
+  window.addEventListener("resize", syncBannerHeight, { signal: ac.signal });
   window.addEventListener("resize", syncMobileTopbarHeight, { signal: ac.signal });
   document.fonts?.ready?.then(syncMobileTopbarHeight).catch(() => {});
  }

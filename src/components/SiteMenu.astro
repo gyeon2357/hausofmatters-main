@@ -165,11 +165,11 @@ import TextSlider from "../components/TextSlider.astro";
    display: flex !important;
    flex-direction: column;
    position: fixed;
-   inset: 0 auto 0 0;
+   inset: var(--banner-h) auto 0 0;
    width: var(--sidebar-width);
    max-width: none;
    max-height: none;
-   height: 100vh;
+   height: calc(100vh - var(--banner-h));
    z-index: 100;
   }
  }

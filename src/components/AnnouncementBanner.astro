@@ -1,0 +1,112 @@
+---
+import { getOverallLatest } from "../lib/latestContent";
+
+const latest = await getOverallLatest();
+const itemKey = latest ? `${latest.type}:${latest.id}` : "";
+const dateStr = latest ? new Date(latest.date).toLocaleDateString("ko-KR") : "";
+const kindLabel = latest?.type === "magazine" ? "신규 매거진" : "신규 인터뷰";
+---
+
+{
+ latest && (
+  <aside id="announcement-banner" class="announcement-banner" data-item-key={itemKey} aria-label="최신 콘텐츠 안내">
+   <a class="announcement-banner__link" href={latest.href} data-astro-prefetch>
+    {dateStr} · {kindLabel} · {latest.title}
+   </a>
+   <div class="announcement-banner__close">
+    <button type="button" id="announcement-banner-close" aria-label="닫기">
+     <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round">
+      <path d="M2 2l12 12M14 2 2 14" />
+     </svg>
+    </button>
+   </div>
+  </aside>
+ )
+}
+
+<style>
+ .announcement-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 300;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+
+  padding: 0.6rem 2.5rem;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--border-color);
+  font-family: var(--info-font);
+ }
+
+ .announcement-banner__link {
+  font-size: var(--font-size-s);
+  text-decoration: underline;
+  text-underline-position: under;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  color: inherit;
+ }
+
+ .announcement-banner__close {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+ }
+
+ .announcement-banner__close button {
+  display: flex;
+  background: none;
+  border: none;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+  padding: 0.25rem;
+ }
+
+ .announcement-banner__close button:hover {
+  opacity: 1;
+ }
+</style>
+
+<script define:vars={{ itemKey }}>
+ (function () {
+  if (!itemKey) return;
+  const KEY = "hom-announcement-dismissed";
+  try {
+   if (localStorage.getItem(KEY) === itemKey) {
+    document.documentElement.style.setProperty("--banner-h", "0px");
+    const el = document.getElementById("announcement-banner");
+    el?.remove();
+   }
+  } catch (e) {}
+ })();
+</script>
+
+<script>
+ function initAnnouncementBanner() {
+  const banner = document.getElementById("announcement-banner");
+  const closeBtn = document.getElementById("announcement-banner-close");
+  if (!banner || !closeBtn || closeBtn.dataset.initialized) return;
+  closeBtn.dataset.initialized = "true";
+
+  closeBtn.addEventListener("click", () => {
+   const key = banner.dataset.itemKey;
+   try {
+    if (key) localStorage.setItem("hom-announcement-dismissed", key);
+   } catch (e) {}
+   banner.remove();
+   document.documentElement.style.setProperty("--banner-h", "0px");
+  });
+ }
+
+ document.addEventListener("astro:page-load", initAnnouncementBanner);
+</script>
