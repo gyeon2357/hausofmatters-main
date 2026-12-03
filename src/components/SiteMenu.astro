@@ -192,10 +192,9 @@ import TextSlider from "../components/TextSlider.astro";
    height: 100vh;
    max-height: none;
    z-index: 200;
-  }
-
-  dialog.site-nav::backdrop {
-   background: color-mix(in srgb, var(--color-text) 10%, transparent);
+   /* Clear the fixed top-bar logo (Header.astro/.mobile-fixed-logo), which
+      stays visible above this overlay. */
+   padding-top: calc(var(--banner-h) + 3.75rem);
   }
 
   .site-nav-close {
@@ -203,8 +202,10 @@ import TextSlider from "../components/TextSlider.astro";
    align-items: center;
   }
 
+  /* Mobile overlay has no logo of its own - the fixed top-bar logo (see
+     Header.astro) stays visible above it instead. */
   .site-nav-logo {
-   margin-right: 2rem;
+   display: none;
   }
  }
 </style>
@@ -235,13 +236,21 @@ import TextSlider from "../components/TextSlider.astro";
 
   function openMobile() {
    if (dialog!.open) dialog!.close();
-   dialog!.showModal();
+   // .show() (not .showModal()) - a modal dialog is promoted to the
+   // browser's top layer, which paints above every z-index in the page,
+   // including the fixed logo in Header.astro that's meant to stay
+   // visible through this overlay. Escape/backdrop-click close are
+   // already handled by our own listeners below, so nothing native is
+   // lost by not using the modal form.
+   dialog!.show();
    btn!.setAttribute("aria-expanded", "true");
+   document.documentElement.classList.add("site-nav-open");
    closeBtn?.focus();
   }
 
   function closeMobile() {
    dialog!.close();
+   document.documentElement.classList.remove("site-nav-open");
    syncDesktopOpen();
   }
 
@@ -249,6 +258,7 @@ import TextSlider from "../components/TextSlider.astro";
    "close",
    () => {
     btn!.setAttribute("aria-expanded", "false");
+    document.documentElement.classList.remove("site-nav-open");
     if (!isDesktop()) btn!.focus();
    },
    { signal: sig }

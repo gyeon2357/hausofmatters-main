@@ -32,6 +32,21 @@
  filter: invert(1);
 }
 
+/* Freeze the spin while the mobile menu overlay is open, since the top
+   bar's logo stays visible above it (see Header.astro/.mobile-fixed-logo). */
+html.site-nav-open .animated-logo {
+ animation-play-state: paused;
+}
+
+/* The announcement banner/cross-promo popup sit above the mobile nav
+   overlay's own z-index (so they can float over ordinary page content),
+   but the full-screen overlay already replaces the whole screen, so hide
+   them while it's open instead of letting them intercept clicks on it. */
+html.site-nav-open #announcement-banner,
+html.site-nav-open #cross-promo-popup {
+ display: none;
+}
+
 @keyframes logo-spin {
  0%,
  50% {
@@ -705,16 +720,22 @@ dd {
  }
 }
 
-.album-name {
- margin: 0;
+/* Shared image-bottom caption, used by every card grid (magazine, album,
+   interview, feature): one title/name line + one date line, same class
+   names and structure everywhere. */
+.meta {
+ display: flex;
+ flex-direction: column;
+ gap: 0.2rem;
+}
+
+.meta-title {
  font-size: var(--font-size-s);
  font-weight: 600;
-
  line-height: 1.3;
 }
 
 .meta-date {
- margin-top: 0.25rem;
  font-size: var(--font-size-xs);
  color: var(--color-faded);
 }
@@ -854,10 +875,10 @@ dd {
 
 .share {
  display: flex;
+ justify-content: center;
  gap: 0.625rem;
 
  margin: 1.5rem auto 0;
- justify-items: center;
 }
 
 .share button {

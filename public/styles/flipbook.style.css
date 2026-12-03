@@ -966,6 +966,11 @@
  border-radius: 999px;
  padding: var(--btn-padding);
 
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ text-align: center;
+
  font-size: 87.5%;
  line-height: 1;
 

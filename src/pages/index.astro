@@ -91,9 +91,9 @@ const whomCards = sorted
         <div class="magazine-img">
          <img class="fade-in" loading="lazy" src={card.imageSrc} alt={card.imageAlt} />
         </div>
-        <div class="magazine-info">
-         <h3 class="magazine-title">{card.title}</h3>
-         <p class="meta-date">{card.date}</p>
+        <div class="meta">
+         <span class="meta-title">{card.title}</span>
+         <span class="meta-date">{card.date}</span>
         </div>
        </a>
       ))
@@ -110,9 +110,9 @@ const whomCards = sorted
         <div class="magazine-img">
          <img class="fade-in" loading="lazy" src={card.imageSrc} alt={card.imageAlt} />
         </div>
-        <div class="magazine-info">
-         <h3 class="magazine-title">{card.title}</h3>
-         <p class="meta-date">{card.date}</p>
+        <div class="meta">
+         <span class="meta-title">{card.title}</span>
+         <span class="meta-date">{card.date}</span>
         </div>
        </a>
       ))
@@ -134,8 +134,10 @@ const whomCards = sorted
       <div class="album-img">
        <img class="fade-in" loading="lazy" src={card.imageSrc} alt={card.imageAlt} />
       </div>
-      <p class="album-name">{card.name}</p>
-      <p class="meta-date">{card.year}</p>
+      <div class="meta">
+       <span class="meta-title">{card.name}</span>
+       <span class="meta-date">{card.year}</span>
+      </div>
       {card.featured && card.review && <p class="album-review">{card.review}</p>}
      </a>
     ))
@@ -230,17 +232,6 @@ const whomCards = sorted
   width: 100%;
   object-fit: cover;
   display: block;
- }
-
- .magazine-info {
-  display: flex;
-  flex-direction: column;
- }
-
- .magazine-title {
-  margin: 0;
-  font-size: var(--font-size-base);
-  line-height: 1.3;
  }
 
  .section-header {

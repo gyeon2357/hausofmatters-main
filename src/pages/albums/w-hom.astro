@@ -36,11 +36,13 @@ const intlCards = allAlbums
      <div class="album-img">
       <img class="fade-in" loading="lazy" src={card.imageSrc} alt={card.imageAlt} />
      </div>
-     <p class="album-name">
-      {card.recommended && <span class="pick-badge">pick</span>}
-      {card.name}
-     </p>
-     <p class="meta-date">{card.year}</p>
+     <div class="meta">
+      <span class="meta-title">
+       {card.recommended && <span class="pick-badge">pick</span>}
+       {card.name}
+      </span>
+      <span class="meta-date">{card.year}</span>
+     </div>
     </a>
    ))
   }

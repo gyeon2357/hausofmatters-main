@@ -4,9 +4,16 @@ import Search from "../components/Search.astro";
 import SiteMenu from "../components/SiteMenu.astro";
 ---
 
+<a
+ href="/"
+ class="animated-logo mobile-fixed-logo"
+ aria-label="HAUSOFMATTERS 메인으로"
+ transition:persist="mobile-fixed-logo"
+ transition:name="mobile-fixed-logo"
+></a>
+
 <nav class="mobile-topbar" aria-label="모바일 상단 메뉴" transition:persist="mobile-topbar" transition:name="mobile-topbar">
  <div class="mobile-topbar-row">
-  <a href="/" class="animated-logo mobile-topbar-logo" aria-label="HAUSOFMATTERS 메인으로"></a>
   <div class="mobile-topbar-actions">
    <button type="button" class="text-btn theme-toggle theme-toggle-btn" aria-label="다크모드 전환">
     <TextSlider content="Dark" />
@@ -41,6 +48,10 @@ import SiteMenu from "../components/SiteMenu.astro";
   display: none;
  }
 
+ .mobile-fixed-logo {
+  display: none;
+ }
+
  @media (max-width: 768px) {
   .mobile-topbar {
    display: block;
@@ -49,7 +60,9 @@ import SiteMenu from "../components/SiteMenu.astro";
    left: 0;
    right: 0;
    z-index: 140;
+   min-height: 3.5rem;
    padding: 0.65rem 1rem;
+   box-sizing: border-box;
    background: var(--color-bg);
    color: var(--color-text);
    font-family: var(--info-font);
@@ -58,19 +71,26 @@ import SiteMenu from "../components/SiteMenu.astro";
   .mobile-topbar-row {
    display: flex;
    align-items: center;
-   justify-content: space-between;
+   justify-content: flex-end;
    gap: 1rem;
-  }
-
-  .mobile-topbar-logo {
-   width: 1.5rem;
-   height: 1.5rem;
+   min-height: 2.25rem;
   }
 
   .mobile-topbar-actions {
    display: flex;
    align-items: center;
    gap: 0.85rem;
+  }
+
+  /* Sits on top of the mobile menu overlay (z-index 200) instead of being
+     covered by it, so the same logo stays visible and in place while the
+     overlay is open. */
+  .mobile-fixed-logo {
+   display: inline-block;
+   position: fixed;
+   top: calc(var(--banner-h) + 0.625rem);
+   left: 1rem;
+   z-index: 210;
   }
  }
 </style>
