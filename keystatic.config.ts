@@ -1,5 +1,26 @@
 import { config, fields, collection } from "@keystatic/core";
 
+// Default slugify (@sindresorhus/slugify) transliterates Latin accents but
+// drops Hangul entirely, so a pure-Korean title would generate an empty
+// filename. Keep any letter/number (any script) and hyphenate the rest.
+function koreanSafeSlug(name: string) {
+  return name
+    .trim()
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+// Collection list views sort by slug as a plain string, so "hom-10" sorts
+// before "hom-2". Extract the trailing number and zero-pad it so the same
+// string sort lands in numeric order, while keeping each prefix grouped.
+function numericSlugSort(slug: string) {
+  const m = slug.match(/^(.*?)(\d+)$/);
+  if (!m) return slug;
+  const [, prefix, num] = m;
+  return `${prefix}${num.padStart(6, "0")}`;
+}
+
 const storage =
   process.env.NODE_ENV === "production"
     ? ({ kind: "github", repo: "gyeon2357/hausofmatters-main" } as const)
@@ -15,15 +36,18 @@ export default config({
       path: "src/data/magazine/*",
       format: { data: "yaml" },
       slugField: "pageName",
+      parseSlugForSort: numericSlugSort,
       schema: {
         pageName: fields.slug({
           name: {
-            label: "표시용 이름 (자유 입력)",
-            description: "예: HOM Vol.35",
+            label: "표시용 이름 (선택, 비워둬도 됨)",
+            description: "예: HOM Vol.35 — 안 쓰면 바로 아래 Page Name만 입력해도 됩니다",
+            validation: { isRequired: false },
           },
           slug: {
             label: "Page Name (Filename)",
             description: "ex) hom-35 또는 w-hom-12",
+            generate: koreanSafeSlug,
           },
         }),
         category: fields.select({
@@ -70,7 +94,8 @@ export default config({
           name: { label: "앨범명" },
           slug: {
             label: "Page Name (Filename)",
-            description: "영문 소문자, 하이픈. ex) black-dot",
+            description: "영문 소문자, 하이픈. ex) black-dot (앨범명 입력 시 자동 생성, 중복되면 직접 수정)",
+            generate: koreanSafeSlug,
           },
         }),
         artist: fields.text({
@@ -140,7 +165,8 @@ export default config({
           },
           slug: {
             label: "Page Name (Filename)",
-            description: "URL 슬러그. ex) dj-pool (아티스트명과 별개)",
+            description: "URL 슬러그. ex) dj-pool (아티스트명과 별개, 자동 생성되며 직접 수정 가능)",
+            generate: koreanSafeSlug,
           },
         }),
         date: fields.date({ label: "발행일" }),
@@ -175,10 +201,15 @@ export default config({
       slugField: "title",
       schema: {
         title: fields.slug({
-          name: { label: "표시용 제목 (자유 입력)" },
+          name: {
+            label: "표시용 제목 (선택, 비워둬도 됨)",
+            description: "안 쓰면 바로 아래 Page Name만 입력해도 됩니다",
+            validation: { isRequired: false },
+          },
           slug: {
             label: "Page Name (Filename)",
             description: "영문 소문자, 하이픈. 파일명이 페이지 제목이 됩니다. ex) black-dot-review",
+            generate: koreanSafeSlug,
           },
         }),
         artist: fields.text({ label: "아티스트 (선택)" }),
