@@ -244,13 +244,13 @@ import TextSlider from "../components/TextSlider.astro";
    // lost by not using the modal form.
    dialog!.show();
    btn!.setAttribute("aria-expanded", "true");
-   document.documentElement.classList.add("site-nav-open");
+   document.documentElement.classList.add("overlay-open");
    closeBtn?.focus();
   }
 
   function closeMobile() {
    dialog!.close();
-   document.documentElement.classList.remove("site-nav-open");
+   document.documentElement.classList.remove("overlay-open");
    syncDesktopOpen();
   }
 
@@ -258,7 +258,7 @@ import TextSlider from "../components/TextSlider.astro";
    "close",
    () => {
     btn!.setAttribute("aria-expanded", "false");
-    document.documentElement.classList.remove("site-nav-open");
+    document.documentElement.classList.remove("overlay-open");
     if (!isDesktop()) btn!.focus();
    },
    { signal: sig }
@@ -405,8 +405,12 @@ import TextSlider from "../components/TextSlider.astro";
   (dialog as any).__searchAC = ac;
 
   function openDialog() {
-   dialog!.showModal();
+   // .show(), not .showModal() - see the same note in SiteMenu's
+   // openMobile(): a modal dialog is promoted to the browser's top layer
+   // and nothing else in the page can paint above it.
+   dialog!.show();
    openBtns.forEach(b => b.setAttribute("aria-expanded", "true"));
+   document.documentElement.classList.add("overlay-open");
    input!.value = "";
    hint!.textContent = "";
    hint!.classList.remove("search-hint--emphasized");
@@ -416,12 +420,14 @@ import TextSlider from "../components/TextSlider.astro";
 
   function closeDialog() {
    dialog!.close();
+   document.documentElement.classList.remove("overlay-open");
   }
 
   dialog.addEventListener(
    "close",
    () => {
     openBtns.forEach(b => b.setAttribute("aria-expanded", "false"));
+    document.documentElement.classList.remove("overlay-open");
    },
    { signal: sig }
   );
@@ -436,6 +442,18 @@ import TextSlider from "../components/TextSlider.astro";
    },
    { signal: sig }
   );
+
+  document.addEventListener(
+   "keydown",
+   e => {
+    if (e.key === "Escape" && dialog!.open) closeDialog();
+   },
+   { signal: sig }
+  );
+
+  dialog.querySelectorAll("a[href]").forEach(a => {
+   a.addEventListener("click", closeDialog, { signal: sig });
+  });
 
   let debounce: ReturnType<typeof setTimeout>;
   input.addEventListener(

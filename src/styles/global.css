@@ -32,18 +32,19 @@
  filter: invert(1);
 }
 
-/* Freeze the spin while the mobile menu overlay is open, since the top
-   bar's logo stays visible above it (see Header.astro/.mobile-fixed-logo). */
-html.site-nav-open .animated-logo {
+/* Freeze the spin while a full-screen overlay (menu or search) is open,
+   since the top bar's logo stays visible above it (see
+   Header.astro/.mobile-fixed-logo). */
+html.overlay-open .animated-logo {
  animation-play-state: paused;
 }
 
-/* The announcement banner/cross-promo popup sit above the mobile nav
-   overlay's own z-index (so they can float over ordinary page content),
-   but the full-screen overlay already replaces the whole screen, so hide
-   them while it's open instead of letting them intercept clicks on it. */
-html.site-nav-open #announcement-banner,
-html.site-nav-open #cross-promo-popup {
+/* The announcement banner/cross-promo popup sit above the overlays' own
+   z-index (so they can float over ordinary page content), but a
+   full-screen overlay already replaces the whole screen, so hide them
+   while one is open instead of letting them intercept its clicks. */
+html.overlay-open #announcement-banner,
+html.overlay-open #cross-promo-popup {
  display: none;
 }
 
@@ -108,11 +109,29 @@ html.site-nav-open #cross-promo-popup {
  font-display: swap;
 }
 
+@font-face {
+ font-family: "Pretendard";
+ src:
+  url("/fonts/Pretendard-Regular.subset.woff2") format("woff2"),
+  url("/fonts/Pretendard-Regular.subset.woff") format("woff");
+ font-weight: 400;
+ font-style: normal;
+ font-display: swap;
+}
+
+@font-face {
+ font-family: "Pretendard";
+ src:
+  url("/fonts/Pretendard-SemiBold.subset.woff2") format("woff2"),
+  url("/fonts/Pretendard-SemiBold.subset.woff") format("woff");
+ font-weight: 600;
+ font-style: normal;
+ font-display: swap;
+}
+
 :root {
  font-size: 16px;
  --color-text: #000;
- --color-text-alt: #6a6a6a;
- --color-faded: gray;
  --color-bg: #fff;
  --border-color: #00000030;
  --color-link: #000;
@@ -120,16 +139,16 @@ html.site-nav-open #cross-promo-popup {
  --color-placeholder: #f8f8f8;
  --color-point: color(display-p3 1 0.682353 0.313725 / 1);
 
- --info-font: "Lausanne", "Noto Sans", "Apple SD Gothic Neo", Helvetica, Arial, sans-serif;
- --main-font: "Lausanne", "Noto Sans", "Apple SD Gothic Neo", Helvetica, Arial, sans-serif;
+ --info-font: "Helvetica", "Helvetica Neue", "Pretendard", Arial, sans-serif;
+ --main-font: "Helvetica", "Helvetica Neue", "Pretendard", Arial, sans-serif;
 
- /* 14px / 16px / 18px — three sizes only, no in-between values */
- --font-size-xs: 0.875rem;
- --font-size-s: 0.875rem;
- --font-size-base: 1rem;
- --font-size-l: 1.125rem;
- --font-size-xl: 1.125rem;
- --font-size-2xl: 1.125rem;
+ /* Archype's type scale: 10.5px labels/meta, 12px everywhere else */
+ --font-size-xs: 0.65625rem;
+ --font-size-s: 0.75rem;
+ --font-size-base: 0.75rem;
+ --font-size-l: 0.75rem;
+ --font-size-xl: 0.75rem;
+ --font-size-2xl: 0.75rem;
 
  --btn-padding: 0.35em 0.9em;
  --sidebar-width: 220px;
@@ -140,8 +159,6 @@ html.site-nav-open #cross-promo-popup {
 @media (prefers-color-scheme: dark) {
  :root {
   --color-text: #f8f8f8;
-  --color-text-alt: #aaa;
-  --color-faded: #888;
   --color-bg: #020202;
   --border-color: #ffffff30;
   --color-link: #f0f0f0;
@@ -153,8 +170,6 @@ html.site-nav-open #cross-promo-popup {
 
 [data-theme="dark"] {
  --color-text: #f8f8f8;
- --color-text-alt: #aaa;
- --color-faded: #888;
  --color-bg: #020202;
  --border-color: #ffffff30;
  --color-link: #f0f0f0;
@@ -165,8 +180,6 @@ html.site-nav-open #cross-promo-popup {
 
 [data-theme="light"] {
  --color-text: #000;
- --color-text-alt: #6a6a6a;
- --color-faded: gray;
  --color-bg: #fff;
  --border-color: #00000030;
  --color-link: #000;
@@ -187,7 +200,6 @@ body {
  -moz-osx-font-smoothing: grayscale;
 
  line-height: 1.6;
- letter-spacing: -0.02px;
 
  margin: 0;
  color: var(--color-text);
@@ -395,7 +407,7 @@ figure.video-embed iframe {
  display: block;
  margin-top: 0.5rem;
  font-size: var(--font-size-xs);
- color: var(--color-text-alt);
+ color: var(--color-text);
  text-align: center;
  line-height: 1.4;
 }
@@ -439,7 +451,7 @@ figure.video-embed iframe {
 }
 
 .faded {
- color: var(--color-faded);
+ color: var(--color-text);
 }
 
 .inline {
@@ -672,6 +684,9 @@ dd {
 }
 
 .album-card {
+ display: flex;
+ flex-direction: column;
+ gap: 0.5rem;
  text-decoration: none;
  color: inherit;
 }
@@ -684,7 +699,6 @@ dd {
  overflow: hidden;
 
  background: var(--color-placeholder);
- margin-bottom: 0.25rem;
 }
 
 .album-img img {
@@ -726,18 +740,17 @@ dd {
 .meta {
  display: flex;
  flex-direction: column;
- gap: 0.2rem;
 }
 
 .meta-title {
  font-size: var(--font-size-s);
- font-weight: 600;
+ font-weight: 400;
  line-height: 1.3;
 }
 
 .meta-date {
  font-size: var(--font-size-xs);
- color: var(--color-faded);
+ color: var(--color-text);
 }
 
 .tag-list {
@@ -786,40 +799,43 @@ dd {
  text-underline-position: under;
 }
 
+/* Full-viewport box, same mechanics as the mobile menu overlay - not a
+   floating "window" (no box-shadow, no capped width). */
 .anchored-panel {
+ display: none;
  border: 0;
  margin: 0;
- position: fixed;
- top: 1.5rem;
- right: 1.5rem;
- left: auto;
- width: min(320px, calc(100vw - 2rem));
- max-width: none;
- max-height: calc(100vh - 3rem);
- padding: 1.5rem;
+ padding: calc(var(--banner-h) + 4.5rem) 2.5rem 2.5rem;
  background: var(--color-bg);
  color: var(--color-text);
  font-family: var(--info-font);
- box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
  overflow-y: auto;
- z-index: 190;
 }
 
 .anchored-panel[open] {
  display: flex;
  flex-direction: column;
+ position: fixed;
+ inset: 0;
+ width: 100vw;
+ height: 100vh;
+ max-width: none;
+ max-height: none;
+ z-index: 200;
 }
 
-.anchored-panel::backdrop {
- background: color-mix(in srgb, var(--color-text) 10%, transparent);
+.anchored-panel-inner {
+ width: 100%;
+ max-width: 600px;
+ margin: 0 auto;
 }
 
 .anchored-panel-close {
  display: flex;
  align-items: center;
  position: absolute;
- top: 0.75rem;
- right: 0.75rem;
+ top: 1rem;
+ right: 1rem;
  background: none;
  border: none;
  color: inherit;
@@ -835,9 +851,7 @@ dd {
 
 @media (max-width: 768px) {
  .anchored-panel {
-  right: 1rem;
-  width: min(320px, 75vw);
-  max-height: 70vh;
+  padding: calc(var(--banner-h) + 3.75rem) 1.25rem 2.5rem;
  }
 }
 

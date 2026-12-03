@@ -42,13 +42,13 @@ const suggestions = [...latestAlbums, ...latestInterviews];
 ---
 
 <dialog id="search-dialog" class="anchored-panel" aria-label="검색" transition:persist="search-dialog" transition:name="search-dialog">
- <form id="search-form">
-  <button id="close-dialog" type="button" aria-label="Close search" class="anchored-panel-close">
-   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round">
-    <path d="M2 2l12 12M14 2 2 14" />
-   </svg>
-  </button>
+ <button id="close-dialog" type="button" aria-label="Close search" class="anchored-panel-close">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round">
+   <path d="M2 2l12 12M14 2 2 14" />
+  </svg>
+ </button>
 
+ <form id="search-form" class="anchored-panel-inner">
   <div class="search-input-row">
    <label for="search-input" class="sr-only">Search:</label>
    <input

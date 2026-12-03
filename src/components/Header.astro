@@ -115,11 +115,32 @@ import SiteMenu from "../components/SiteMenu.astro";
   prev?.abort();
   (html as any).__mobileTopbarAC = ac;
 
+  const prevBannerObserver = (html as any).__bannerObserver as ResizeObserver | undefined;
+  prevBannerObserver?.disconnect();
+  const prevTopbarObserver = (html as any).__topbarObserver as ResizeObserver | undefined;
+  prevTopbarObserver?.disconnect();
+
   syncBannerHeight();
   syncMobileTopbarHeight();
-  window.addEventListener("resize", syncBannerHeight, { signal: ac.signal });
+
+  // ResizeObserver (not just a one-shot measurement) catches every height
+  // change - font loading reflow, text wrapping, a newer/longer banner
+  // item - not only window resizes.
+  const banner = document.getElementById("announcement-banner");
+  if (banner) {
+   const bannerObserver = new ResizeObserver(syncBannerHeight);
+   bannerObserver.observe(banner);
+   (html as any).__bannerObserver = bannerObserver;
+  }
+
+  const bar = document.querySelector<HTMLElement>(".mobile-topbar");
+  if (bar) {
+   const topbarObserver = new ResizeObserver(syncMobileTopbarHeight);
+   topbarObserver.observe(bar);
+   (html as any).__topbarObserver = topbarObserver;
+  }
+
   window.addEventListener("resize", syncMobileTopbarHeight, { signal: ac.signal });
-  document.fonts?.ready?.then(syncMobileTopbarHeight).catch(() => {});
  }
 
  document.addEventListener("astro:page-load", initMobileTopbar);
