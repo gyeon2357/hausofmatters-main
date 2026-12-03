@@ -21,6 +21,17 @@ import SiteMenu from "../components/SiteMenu.astro";
    >
     <TextSlider content="Search" />
    </button>
+   <button
+    id="site-menu-open"
+    type="button"
+    aria-label="전체 메뉴 열기"
+    aria-haspopup="dialog"
+    aria-controls="site-menu-dialog"
+    aria-expanded="false"
+    class="text-btn"
+   >
+    <TextSlider content="Menu" />
+   </button>
   </div>
  </div>
 
@@ -33,58 +44,23 @@ import SiteMenu from "../components/SiteMenu.astro";
  </ul>
 </nav>
 
-<button
- id="site-menu-open"
- aria-label="전체 메뉴 열기"
- aria-haspopup="dialog"
- aria-controls="site-menu-dialog"
- aria-expanded="false"
- class="text-btn mobile-menu-btn"
- transition:persist
->
- <TextSlider content="Menu" />
-</button>
-
 <style>
  .mobile-topbar {
   display: none;
  }
 
- .mobile-menu-btn {
-  position: fixed;
-  top: 1rem;
-  right: 1rem;
-  z-index: 150;
-  font-family: var(--info-font);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s;
- }
-
- :global(html.scrolled-past-hero) .mobile-menu-btn {
-  opacity: 1;
-  pointer-events: auto;
- }
-
- @media (min-width: 769px) {
-  .mobile-menu-btn {
-   display: none;
-  }
- }
-
  @media (max-width: 768px) {
   .mobile-topbar {
    display: block;
-   position: relative;
+   position: fixed;
+   top: 0;
+   left: 0;
+   right: 0;
    z-index: 140;
-   padding: 1rem;
+   padding: 0.65rem 1rem;
    background: var(--color-bg);
    color: var(--color-text);
    font-family: var(--info-font);
-  }
-
-  :global(html.scrolled-past-hero) .mobile-topbar {
-   display: none;
   }
 
   .mobile-topbar-row {
@@ -95,27 +71,39 @@ import SiteMenu from "../components/SiteMenu.astro";
   }
 
   .mobile-topbar-logo {
-   width: 1.75rem;
-   height: 1.75rem;
+   width: 1.5rem;
+   height: 1.5rem;
   }
 
   .mobile-topbar-actions {
    display: flex;
    align-items: center;
-   gap: 1rem;
+   gap: 0.85rem;
   }
 
   .mobile-topbar-links {
    display: flex;
-   flex-wrap: wrap;
-   gap: 0.75rem 1rem;
+   flex-wrap: nowrap;
+   overflow-x: auto;
+   gap: 1rem;
    list-style: none;
-   margin: 0.75rem 0 0;
-   padding: 0;
+   margin: 0.5rem 0 0;
+   padding: 0 0 0.1rem;
+   -webkit-overflow-scrolling: touch;
+   scrollbar-width: none;
+  }
+
+  .mobile-topbar-links::-webkit-scrollbar {
+   display: none;
+  }
+
+  .mobile-topbar-links li {
+   flex: 0 0 auto;
   }
 
   .mobile-topbar-links a {
    font-size: var(--font-size-s);
+   white-space: nowrap;
    text-decoration: underline;
    text-underline-position: under;
   }
@@ -127,28 +115,23 @@ import SiteMenu from "../components/SiteMenu.astro";
 </style>
 
 <script>
- function initScrollNav() {
+ function syncMobileTopbarHeight() {
+  const bar = document.querySelector<HTMLElement>(".mobile-topbar");
+  if (!bar) return;
+  const isMobile = window.matchMedia("(max-width: 768px)").matches;
+  document.documentElement.style.setProperty("--mobile-topbar-h", isMobile ? `${bar.offsetHeight}px` : "0px");
+ }
+
+ function initMobileTopbar() {
   const html = document.documentElement;
   const ac = new AbortController();
-  const prev = (html as any).__scrollNavAC as AbortController | undefined;
+  const prev = (html as any).__mobileTopbarAC as AbortController | undefined;
   prev?.abort();
-  (html as any).__scrollNavAC = ac;
+  (html as any).__mobileTopbarAC = ac;
 
-  // Smooth-scroll (Lenis) momentum can make window.scrollY jitter back and
-  // forth across the raw threshold on every scroll tick, which would make
-  // the class above flip on/off rapidly instead of settling. A hysteresis
-  // gap (enter above 1x viewport height, exit only below 0.85x) absorbs
-  // that jitter.
-  function sync() {
-   const vh = window.innerHeight;
-   const y = window.scrollY;
-   if (y > vh) html.classList.add("scrolled-past-hero");
-   else if (y < vh * 0.85) html.classList.remove("scrolled-past-hero");
-  }
-
-  sync();
-  window.addEventListener("scroll", sync, { passive: true, signal: ac.signal });
-  window.addEventListener("resize", sync, { signal: ac.signal });
+  syncMobileTopbarHeight();
+  window.addEventListener("resize", syncMobileTopbarHeight, { signal: ac.signal });
+  document.fonts?.ready?.then(syncMobileTopbarHeight).catch(() => {});
  }
 
  function stripTrailingSlash(p: string) {
@@ -166,7 +149,7 @@ import SiteMenu from "../components/SiteMenu.astro";
   });
  }
 
- document.addEventListener("astro:page-load", initScrollNav);
+ document.addEventListener("astro:page-load", initMobileTopbar);
  document.addEventListener("astro:page-load", initMobileTopbarActiveLinks);
 </script>
 
