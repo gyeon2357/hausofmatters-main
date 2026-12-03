@@ -34,14 +34,6 @@ import SiteMenu from "../components/SiteMenu.astro";
    </button>
   </div>
  </div>
-
- <ul class="mobile-topbar-links">
-  <li><a href="/magazine/" data-astro-prefetch>Magazine</a></li>
-  <li><a href="/albums/" data-astro-prefetch>Album</a></li>
-  <li><a href="/interview/" data-astro-prefetch>Interview</a></li>
-  <li><a href="/feature/" data-astro-prefetch>Feature</a></li>
-  <li><a href="/about/" data-astro-prefetch>About</a></li>
- </ul>
 </nav>
 
 <style>
@@ -80,37 +72,6 @@ import SiteMenu from "../components/SiteMenu.astro";
    align-items: center;
    gap: 0.85rem;
   }
-
-  .mobile-topbar-links {
-   display: flex;
-   flex-wrap: nowrap;
-   overflow-x: auto;
-   gap: 1rem;
-   list-style: none;
-   margin: 0.5rem 0 0;
-   padding: 0 0 0.1rem;
-   -webkit-overflow-scrolling: touch;
-   scrollbar-width: none;
-  }
-
-  .mobile-topbar-links::-webkit-scrollbar {
-   display: none;
-  }
-
-  .mobile-topbar-links li {
-   flex: 0 0 auto;
-  }
-
-  .mobile-topbar-links a {
-   font-size: var(--font-size-s);
-   white-space: nowrap;
-   text-decoration: underline;
-   text-underline-position: under;
-  }
-
-  .mobile-topbar-links a.current {
-   text-decoration-thickness: 2px;
-  }
  }
 </style>
 
@@ -141,23 +102,7 @@ import SiteMenu from "../components/SiteMenu.astro";
   document.fonts?.ready?.then(syncMobileTopbarHeight).catch(() => {});
  }
 
- function stripTrailingSlash(p: string) {
-  return p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p;
- }
-
- function initMobileTopbarActiveLinks() {
-  const path = stripTrailingSlash(window.location.pathname);
-  document.querySelectorAll(".mobile-topbar-links a[href]").forEach(a => {
-   const href = a.getAttribute("href");
-   if (!href || href === "/") return;
-   const hrefPath = stripTrailingSlash(href);
-   const isCurrent = path === hrefPath || path.startsWith(hrefPath + "/");
-   a.classList.toggle("current", isCurrent);
-  });
- }
-
  document.addEventListener("astro:page-load", initMobileTopbar);
- document.addEventListener("astro:page-load", initMobileTopbarActiveLinks);
 </script>
 
 <Search />

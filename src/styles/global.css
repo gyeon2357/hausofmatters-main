@@ -118,7 +118,7 @@
 
  --btn-padding: 0.35em 0.9em;
  --sidebar-width: 220px;
- --mobile-topbar-h: 5.75rem;
+ --mobile-topbar-h: 2.8rem;
  --banner-h: 0px;
 }
 
@@ -179,7 +179,7 @@ body {
  background-color: var(--color-bg);
 
  display: grid;
- grid-template-columns: 1rem 1fr 1rem;
+ grid-template-columns: 0.875rem 1fr 0.875rem;
  grid-template-rows: auto 1fr auto;
  min-height: 100vh;
 
@@ -196,7 +196,7 @@ body > * {
 
 main {
  display: grid;
- grid-template-columns: 1rem 1fr 1rem;
+ grid-template-columns: 0.875rem 1fr 0.875rem;
  grid-column: 1 / -1;
 }
 
@@ -212,7 +212,7 @@ main > * {
 @media (max-width: 768px) {
  body,
  main {
-  grid-template-columns: 0.75rem 1fr 0.75rem;
+  grid-template-columns: 0.625rem 1fr 0.625rem;
  }
 }
 
@@ -600,11 +600,19 @@ dd {
  font-family: var(--info-font);
  font-weight: 600;
  line-height: 1.4;
- font-size: 1.5em;
+ font-size: var(--font-size-l);
 
  align-items: center;
  padding: 1rem 0 1.25rem;
  width: 100%;
+}
+
+/* Desktop: line up with the sidebar's first nav link (Magazine), not the
+   logo above it. */
+@media (min-width: 769px) {
+ .title-header {
+  padding-top: 5.25rem;
+ }
 }
 
 .title-header > :first-child {
