@@ -3,6 +3,12 @@ main = "./dist/_worker.js/index.js"
 compatibility_date = "2026-12-04"
 compatibility_flags = ["nodejs_compat"]
 
+# Without this, every git-triggered deploy treats this file as the sole
+# source of truth and wipes any vars/secrets added via the dashboard's
+# Runtime variables and secrets screen (KEYSTATIC_GITHUB_CLIENT_ID etc.) -
+# which don't live here since the secrets can't be committed to git.
+keep_vars = true
+
 [assets]
 directory = "./dist"
 binding = "ASSETS"
