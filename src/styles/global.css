@@ -839,7 +839,11 @@ dd {
  display: flex;
  align-items: center;
  position: absolute;
- top: 1rem;
+ /* The panel itself is inset: 0 (not offset below the banner like the
+    mobile menu), and the banner/popup sits above it (z-index), so
+    without this offset it would cover this button rather than just
+    sitting next to it. */
+ top: calc(var(--banner-h) + 1rem);
  right: 1rem;
  background: none;
  border: none;
