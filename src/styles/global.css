@@ -25,7 +25,7 @@
  height: 2.25rem;
  background: url("/images/logo-gif.webp") no-repeat 0 0;
  background-size: 11800%;
- animation: logo-spin 10s infinite steps(117);
+ animation: logo-spin 6s infinite steps(117);
 }
 
 [data-theme="dark"] .animated-logo {
@@ -50,7 +50,7 @@ html.overlay-open #cross-promo-popup {
 
 @keyframes logo-spin {
  0%,
- 50% {
+ 83.333% {
   background-position: 0%;
  }
  100% {
