@@ -6,23 +6,17 @@ import Separator from "../components/Separator.astro";
 const title = "Hausofmatters - Interview";
 
 const allinterview = await getCollection("interview");
-const allArtists = await getCollection("artists");
 
 const interviewCards = allinterview
  .filter(i => i.data.published)
  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
- .map(interview => {
-  const artist = allArtists.find(a => a.id === interview.id);
-
-  return {
-   href: `/interview/${interview.id}`,
-   stageName: interview.data.artist ?? artist?.data.stage_name ?? interview.id,
-   genre: artist?.data.genre ?? "",
-   date: new Date(interview.data.date).toLocaleDateString("ko-KR"),
-   coverSrc: interview.data.coverImage?.src ?? artist?.data.image?.src ?? "",
-   coverAlt: interview.data.coverImage?.alt ?? interview.data.artist ?? "",
-  };
- });
+ .map(interview => ({
+  href: `/interview/${interview.id}`,
+  stageName: interview.data.artist ?? interview.id,
+  date: new Date(interview.data.date).toLocaleDateString("ko-KR"),
+  coverSrc: interview.data.coverImage?.src ?? "",
+  coverAlt: interview.data.coverImage?.alt ?? interview.data.artist ?? "",
+ }));
 ---
 
 <BaseLayout title={title}>
@@ -40,7 +34,6 @@ const interviewCards = allinterview
        <div class="cover">{card.coverSrc && <img class="fade-in" src={card.coverSrc} alt={card.coverAlt} loading="lazy" />}</div>
        <div class="meta">
         <span class="meta-title">{card.stageName}</span>
-        <span class="meta-genre">{card.genre}</span>
         <span class="meta-date">{card.date}</span>
        </div>
       </a>
@@ -106,7 +99,4 @@ const interviewCards = allinterview
   display: block;
  }
 
- .meta-genre {
-  font-size: var(--font-size-xs);
- }
 </style>

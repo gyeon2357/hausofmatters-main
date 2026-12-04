@@ -1,17 +1,35 @@
 ---
+import { getEntry } from "astro:content";
 import { getOverallLatest } from "../lib/latestContent";
 
-const latest = await getOverallLatest();
-const itemKey = latest ? `${latest.type}:${latest.id}` : "";
-const dateStr = latest ? new Date(latest.date).toLocaleDateString("ko-KR") : "";
-const kindLabel = latest?.type === "magazine" ? "신규 매거진" : "신규 인터뷰";
+const homeEntry = await getEntry("home", "home");
+const manualText = homeEntry?.data.bannerText?.trim() ?? "";
+
+let displayText = "";
+let href = "";
+let itemKey = "";
+
+if (manualText) {
+ displayText = manualText;
+ href = homeEntry?.data.bannerLink?.trim() || "#";
+ itemKey = `manual:${manualText}:${href}`;
+} else {
+ const latest = await getOverallLatest();
+ if (latest) {
+  const dateStr = new Date(latest.date).toLocaleDateString("ko-KR");
+  const kindLabel = latest.type === "magazine" ? "신규 매거진" : "신규 인터뷰";
+  displayText = `${dateStr} · ${kindLabel} · ${latest.title}`;
+  href = latest.href;
+  itemKey = `${latest.type}:${latest.id}`;
+ }
+}
 ---
 
 {
- latest && (
+ displayText && (
   <aside id="announcement-banner" class="announcement-banner" data-item-key={itemKey} aria-label="최신 콘텐츠 안내">
-   <a class="announcement-banner__link" href={latest.href} data-astro-prefetch>
-    {dateStr} · {kindLabel} · {latest.title}
+   <a class="announcement-banner__link" href={href} data-astro-prefetch>
+    {displayText}
    </a>
    <div class="announcement-banner__close">
     <button type="button" id="announcement-banner-close" aria-label="닫기">

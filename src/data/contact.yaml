@@ -1,0 +1,191 @@
+introText: 팀 KHL은 블랙뮤직을 사랑하는 장르팬들이 모여 결성한 매거진 팀입니다. 음악에 대한 애정을 바탕으로 앨범 소개, 리뷰, 인터뷰, 칼럼 등 다양한 형식의 글을 통해 아티스트와 앨범, 그리고 그 음악이 담고 있는 의미를 기록해나가고 있습니다. 단순한 정보 전달을 넘어, 팀원 각자의 개성을 담아 블랙뮤직을 둘러싼 다채로운 풍경을 함께 담아내보려 합니다.
+contactIntro: 오픈 마인드로 다양한 제안을 검토하고 있습니다. 언제든 편하게 메시지 남겨주세요.
+mail: khlhomofficial@gmail.com
+instagram: https://www.instagram.com/hausofmatters/
+footerCopyright: © 2026 Hausofmatters All Rights Reserved.
+groups:
+  - label: Directors
+    members:
+      - name: blvckmvtter
+        bio: 私と同じ炎を持った君がいるということを
+        image:
+          src: /images/profile/profile-14.jpg
+          alt: blvckmvtter
+        links:
+          - label: instagram
+            href: https://www.instagram.com/_blvckmvtter_/
+      - name: 쟈이즈
+        bio: 대충 쓰고 있으니 정성스럽게 읽어주시면 감사드리겠습니다.
+        image:
+          src: /images/profile/profile-10.jpg
+          alt: 쟈이즈
+        links:
+          - label: instagram
+            href: https://www.instagram.com/zyaez_birosini/
+          - label: blog
+            href: https://blog.naver.com/okonechu
+      - name: 공ZA
+        bio: |-
+          공 : 공자
+          ZA : 자녀없음
+        image:
+          src: /images/profile/logo.png
+          alt: 공ZA
+        links:
+          - label: instagram
+            href: https://www.instagram.com/gong_za/
+      - name: denim
+        bio: 안녕하세요? 오늘도 즐거운 하루입니다.
+        image:
+          src: /images/profile/profile-16.jpg
+          alt: denim
+        links:
+          - label: instagram
+            href: https://www.instagram.com/wooseungjoon/
+  - label: Designers
+    members:
+      - name: nhana
+        bio: Certified Layout Boy
+        image:
+          src: /images/profile/profile-12.png
+          alt: nhana
+        links:
+          - label: instagram
+            href: https://www.instagram.com/nayoungseon/
+      - name: 산소
+        bio: 인생이 트랩소울
+        image:
+          src: /images/profile/logo.png
+          alt: 산소
+      - name: 잠소
+        bio: 「명사」 가만히 웃음
+        image:
+          src: /images/profile/profile-18.png
+          alt: 잠소
+  - label: HOM Editors
+    members:
+      - name: Alonso2000
+        bio: 重山, 영원한 음악 딜레탕트
+        image:
+          src: /images/profile/profile-3.jpg
+          alt: Alonso2000
+        links:
+          - label: instagram
+            href: https://www.instagram.com/alonso_zooo?igsh=b2J1eWN0NDNkbnZ6
+          - label: blog
+            href: https://m.blog.naver.com/alonso2000
+      - name: Devi Ken
+        bio: Art is long
+        image:
+          src: /images/profile/logo.png
+          alt: Devi Ken
+        links:
+          - label: instagram
+            href: https://www.instagram.com/deviken_/
+      - name: loding
+        bio: 국힙 언더씬 매니아 겸 the draft 담당 에디터, a는 빼먹은거 맞습니다.
+        image:
+          src: /images/profile/profile-5.jpg
+          alt: loding
+        links:
+          - label: instagram
+            href: https://www.instagram.com/1od1ng/
+      - name: nicolas
+        bio: 고쳐 쓴 생각
+        image:
+          src: /images/profile/profile-11.jpg
+          alt: nicolas
+        links:
+          - label: instagram
+            href: https://www.instagram.com/moontoucha/
+          - label: blog
+            href: https://blog.naver.com/nicolasnote
+      - name: WestCastle
+        bio: 음악을 읽고 씁니다.
+        image:
+          src: /images/profile/profile-6.jpg
+          alt: WestCastle
+        links:
+          - label: instagram
+            href: https://www.instagram.com/nugsmag/
+      - name: writersglock
+        bio: I got that writersglock so come to my block
+        image:
+          src: /images/profile/profile-13.jpg
+          alt: writersglock
+        links:
+          - label: instagram
+            href: https://www.instagram.com/writersglock_z0y/
+  - label: w/HOM Editors
+    members:
+      - name: 감상주의(KMSNJUI)
+        bio: 성덕은 (어쩌면 정말로) 언제나 이긴다
+        image:
+          src: /images/profile/profile-4.jpg
+          alt: 감상주의(KMSNJUI)
+        links:
+          - label: brunch
+            href: https://brunch.co.kr/@6bce52336c644f8
+        note: (브런치가 본진이길 바라는 마음으로)
+      - name: 류지모토
+        bio: 음악업계에 몸담고 있는 직장인 에디터 류지모토입니다. 콰지모토보다 귀여운 돼지를 더 좋아합니다.
+        image:
+          src: /images/profile/profile-8.jpg
+          alt: 류지모토
+        links:
+          - label: instagram
+            href: https://www.instagram.com/ryuzimoto/
+      - name: 예리
+        bio: 예리하게 슬기롭게
+        image:
+          src: /images/profile/profile-19.jpg
+          alt: 예리
+        links:
+          - label: instagram
+            href: https://www.instagram.com/dototrl/
+      - name: 온암
+        bio: 흩어지고 있습니다
+        image:
+          src: /images/profile/profile-1.jpg
+          alt: 온암
+        links:
+          - label: instagram
+            href: https://www.instagram.com/xel.theus/
+          - label: blog
+            href: https://m.blog.naver.com/oras8384
+      - name: 자카
+        bio: 음악을 정말 좋아해요
+        image:
+          src: /images/profile/profile-9.jpg
+          alt: 자카
+        links:
+          - label: instagram
+            href: https://www.instagram.com/thisiseoyul/
+          - label: blog
+            href: https://blog.naver.com/domissol-
+      - name: moogsick
+        bio: moog 신스 쓴 sick한 music이 최고야
+        image:
+          src: /images/profile/profile-20.jpg
+          alt: moogsick
+        links:
+          - label: instagram
+            href: https://www.instagram.com/moogsick/
+      - name: SONGCHICO
+        bio: '''음악을 즐기는 방법'''
+        image:
+          src: /images/profile/profile-2.png
+          alt: SONGCHICO
+        links:
+          - label: instagram
+            href: https://www.instagram.com/songchico/
+      - name: SRUKSAN
+        bio: I'm Ennui.
+        image:
+          src: /images/profile/profile-7.jpg
+          alt: SRUKSAN
+        links:
+          - label: instagram
+            href: https://www.instagram.com/sruksanimennui/
+          - label: blog
+            href: https://blog.naver.com/sruksanimennui/
