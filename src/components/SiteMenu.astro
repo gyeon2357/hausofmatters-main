@@ -162,8 +162,10 @@ import TextSlider from "../components/TextSlider.astro";
    right: 0;
    width: 100vw;
    max-width: none;
-   height: auto;
-   max-height: calc(100vh - var(--banner-h) - var(--mobile-topbar-h));
+   /* Always fill down to the bottom of the screen, even when the nav
+      list itself is shorter than that - otherwise the page behind
+      shows through below a short menu. */
+   height: calc(100vh - var(--banner-h) - var(--mobile-topbar-h));
    overflow-y: auto;
    z-index: 200;
    padding-top: 0.5rem;
@@ -397,7 +399,10 @@ import TextSlider from "../components/TextSlider.astro";
    // and nothing else in the page can paint above it.
    dialog!.show();
    openBtns.forEach(b => b.setAttribute("aria-expanded", "true"));
-   document.documentElement.classList.add("overlay-open");
+   // search-open (not just overlay-open) - unlike the menu, this panel
+   // covers the full viewport (inset: 0) instead of starting below the
+   // banner, so the banner/popup would float over it if left visible.
+   document.documentElement.classList.add("overlay-open", "search-open");
    input!.value = "";
    hint!.textContent = "";
    hint!.classList.remove("search-hint--emphasized");
@@ -407,14 +412,14 @@ import TextSlider from "../components/TextSlider.astro";
 
   function closeDialog() {
    dialog!.close();
-   document.documentElement.classList.remove("overlay-open");
+   document.documentElement.classList.remove("overlay-open", "search-open");
   }
 
   dialog.addEventListener(
    "close",
    () => {
     openBtns.forEach(b => b.setAttribute("aria-expanded", "false"));
-    document.documentElement.classList.remove("overlay-open");
+    document.documentElement.classList.remove("overlay-open", "search-open");
    },
    { signal: sig }
   );
