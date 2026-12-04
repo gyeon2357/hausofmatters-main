@@ -1,4 +1,4 @@
-name = "hausofmatters"
+name = "haus-of-matters"
 main = "./dist/_worker.js/index.js"
 compatibility_date = "2026-12-04"
 compatibility_flags = ["nodejs_compat"]
