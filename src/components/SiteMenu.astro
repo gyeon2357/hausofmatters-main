@@ -162,8 +162,10 @@ import TextSlider from "../components/TextSlider.astro";
    right: 0;
    width: 100vw;
    max-width: none;
-   height: auto;
-   max-height: calc(100vh - var(--banner-h) - var(--mobile-topbar-h));
+   /* Always fill down to the bottom of the screen, even when the nav
+      list itself is shorter than that - otherwise the page behind
+      shows through below a short menu. */
+   height: calc(100vh - var(--banner-h) - var(--mobile-topbar-h));
    overflow-y: auto;
    z-index: 200;
    padding-top: 0.5rem;
