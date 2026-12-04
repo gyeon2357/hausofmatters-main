@@ -162,14 +162,26 @@ import TextSlider from "../components/TextSlider.astro";
    right: 0;
    width: 100vw;
    max-width: none;
-   /* Always fill down to the bottom of the screen, even when the nav
-      list itself is shorter than that - otherwise the page behind
-      shows through below a short menu. */
-   height: calc(100vh - var(--banner-h) - var(--mobile-topbar-h));
+   /* Sized to its own content, not the full screen - a compact dropdown
+      panel rather than a full-page takeover. max-height is just a cap
+      for the rare case a long translation makes the list itself taller
+      than the viewport. */
+   height: auto;
+   max-height: calc(100vh - var(--banner-h) - var(--mobile-topbar-h));
    overflow-y: auto;
    z-index: 200;
    padding-top: 0.5rem;
+   padding-bottom: 1.5rem;
    border-top: 1px solid var(--border-color);
+  }
+
+  /* Overrides the desktop sidebar's margin-top: auto (which pins this
+     to the bottom of a full-height fixed sidebar) - the mobile panel
+     isn't full height, so keep it right below the nav links instead
+     (the dialog's own flex gap plus this element's padding-top is
+     already enough space before the divider). */
+  .site-nav-utility {
+   margin-top: 0;
   }
 
   .site-nav-close {

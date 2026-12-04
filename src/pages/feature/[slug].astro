@@ -164,6 +164,13 @@ const seoDescription = feature.data.artist
     text-wrap: pretty;
   }
 
+  /* Matches the interview body's paragraph size - previously unset here,
+     so it fell back to the browser default rather than the site's type
+     scale. */
+  .feature-body :global(p) {
+    font-size: 0.875rem;
+  }
+
   .feature-footer {
     display: flex;
     align-items: center;
