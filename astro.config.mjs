@@ -8,8 +8,8 @@ import cloudflare from '@astrojs/cloudflare';
 export default defineConfig({
   devToolbar: { enabled: false },
   prefetch: true,
-  // TODO: update to the real Cloudflare Pages/custom domain once it's live.
-  site: 'https://hausofmatters-main.vercel.app/',
+  // TODO: swap to the custom domain (hausofmatters.com) once that's live.
+  site: 'https://hausofmatters.noeyg.workers.dev/',
   // No <Image>/astro:assets usage in this project (plain <img> everywhere),
   // so skip Astro's default Sharp-based image endpoint, which can't run in
   // the Workers runtime anyway.
