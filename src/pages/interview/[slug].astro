@@ -129,6 +129,21 @@ const relatedInterviews = allinterview
   margin-top: 0;
  }
 
+ /* Multi-speaker Q&A (e.g. a duo interview): each answer starts with the
+  speaker's name in bold, followed by their response in the same
+  paragraph. `strong:only-child` can't tell this apart from a question's
+  bold-only paragraph - a trailing text node doesn't count as a sibling
+  element - so initInterviewSpeakers() below tags it with this class. */
+ .interview-body :global(strong.interview-speaker) {
+  display: block;
+  font-size: var(--font-size-s);
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  margin-top: 0;
+  margin-bottom: 0.3rem;
+ }
+
  .interview-body :global(p) {
   margin: 0 0 0.75rem;
   font-size: var(--font-size-base);
@@ -137,7 +152,7 @@ const relatedInterviews = allinterview
   padding-left: 0.75rem;
  }
 
- .interview-body :global(p:has(> strong:only-child)) {
+ .interview-body :global(p:has(> strong:only-child):not(:has(> strong.interview-speaker))) {
   padding-left: 0;
   margin-bottom: 0;
  }
@@ -147,3 +162,22 @@ const relatedInterviews = allinterview
   margin-bottom: 0;
  }
 </style>
+
+<script>
+ // A duo/group interview's answers start with "Name " plain text, bolded
+ // at the content-authoring step (**Name** rest...) so the paragraph can
+ // be told apart from a true question (which is just **a bold
+ // paragraph**, nothing else). CSS can't make that distinction itself:
+ // :only-child ignores sibling text nodes, so both cases match the exact
+ // same selector. Only a DOM walk can see whether text follows the strong.
+ function initInterviewSpeakers() {
+  document.querySelectorAll(".interview-body p > strong:only-child").forEach(strong => {
+   const next = strong.nextSibling;
+   if (next?.nodeType === Node.TEXT_NODE && next.textContent?.trim()) {
+    strong.classList.add("interview-speaker");
+   }
+  });
+ }
+
+ document.addEventListener("astro:page-load", initInterviewSpeakers);
+</script>
