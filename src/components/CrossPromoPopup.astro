@@ -55,15 +55,15 @@ const itemKey = target ? `${target.type}:${target.id}` : "";
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 0;
-  z-index: 250;
+  top: 0;
+  z-index: 300;
 
   width: 100%;
   padding: 0.6rem 2.5rem;
   box-sizing: border-box;
 
   background: color-mix(in srgb, var(--color-bg) 85%, transparent);
-  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 
@@ -73,7 +73,7 @@ const itemKey = target ? `${target.type}:${target.id}` : "";
  @keyframes cross-promo-in {
   from {
    opacity: 0;
-   transform: translateY(0.5rem);
+   transform: translateY(-0.5rem);
   }
   to {
    opacity: 1;
