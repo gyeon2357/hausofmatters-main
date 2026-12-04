@@ -39,15 +39,14 @@ html.overlay-open .animated-logo {
  animation-play-state: paused;
 }
 
-/* The announcement banner/cross-promo popup sit above the search panel's
-   z-index and that panel covers the full viewport (unlike the mobile
-   menu, which already starts below --banner-h), so hide them while
-   search is open instead of letting them float over it and intercept
-   its clicks. The mobile menu keeps them visible - it already reserves
-   space for them via --banner-h, so hiding them there would leave that
-   reserved strip empty with the page bleeding through underneath. */
-html.search-open #announcement-banner,
-html.search-open #cross-promo-popup {
+/* The announcement banner/cross-promo popup stay visible over the menu
+   or search overlay (the menu already reserves space for them via
+   --banner-h, so hiding the banner itself would leave that reserved
+   strip empty with the page bleeding through underneath). Only their
+   own close (x) button is hidden while an overlay is open, since it
+   sits in the same corner as the overlay's own close button. */
+html.overlay-open .announcement-banner__close,
+html.overlay-open .cross-promo-popup__close {
  display: none;
 }
 
