@@ -123,6 +123,7 @@ export default config({
       format: { data: "yaml" },
       slugField: "pageName",
       parseSlugForSort: numericSlugSort,
+      columns: ["category", "date"],
       schema: {
         pageName: fields.slug({
           name: {
@@ -175,6 +176,7 @@ export default config({
       path: "src/data/albums/*",
       format: { contentField: "body" },
       slugField: "name",
+      columns: ["category", "release"],
       schema: {
         name: fields.slug({
           name: { label: "앨범명" },
@@ -242,6 +244,7 @@ export default config({
       path: "src/data/interview/*",
       format: { contentField: "body" },
       slugField: "artist",
+      columns: ["date"],
       schema: {
         artist: fields.slug({
           name: {
@@ -284,6 +287,7 @@ export default config({
       path: "src/data/feature/*",
       format: { contentField: "body" },
       slugField: "title",
+      columns: ["date"],
       schema: {
         title: fields.slug({
           name: {
