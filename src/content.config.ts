@@ -1,18 +1,6 @@
 import { defineCollection, z } from "astro:content";
-import { glob } from "astro/loaders";
-
-const artists = defineCollection({
- loader: glob({ pattern: "**/*.md", base: "./src/data/artists" }),
- schema: z.object({
-  name: z.string().optional(),
-  stage_name: z.string(),
-  genre: z.string().optional(),
-  image: z.object({
-   src: z.string(),
-   alt: z.string().optional(),
-  }).optional(),
- }),
-});
+import { glob, file } from "astro/loaders";
+import yaml from "js-yaml";
 
 const magazine = defineCollection({
  loader: glob({ pattern: "**/*.yaml", base: "./src/data/magazine" }),
@@ -78,10 +66,56 @@ const feature = defineCollection({
  }),
 });
 
+// Keystatic singletons: the whole yaml file IS the entry's data (no list of
+// items), so the file loader's "object with string keys -> one entry per
+// key" shape is faked by wrapping the parsed file under a single fixed key.
+const home = defineCollection({
+ loader: file("src/data/home.yaml", {
+  parser: text => ({ home: yaml.load(text) as Record<string, unknown> }),
+ }),
+ schema: z.object({
+  bannerText: z.string().optional(),
+  bannerLink: z.string().optional(),
+ }),
+});
+
+const contact = defineCollection({
+ loader: file("src/data/contact.yaml", {
+  parser: text => ({ contact: yaml.load(text) as Record<string, unknown> }),
+ }),
+ schema: z.object({
+  introText: z.string().optional(),
+  contactIntro: z.string().optional(),
+  mail: z.string().optional(),
+  instagram: z.string().optional(),
+  footerCopyright: z.string().optional(),
+  groups: z
+   .array(
+    z.object({
+     label: z.string(),
+     members: z.array(
+      z.object({
+       name: z.string(),
+       bio: z.string().optional(),
+       image: z.object({
+        src: z.string(),
+        alt: z.string().optional(),
+       }).optional(),
+       links: z.array(z.object({ label: z.string(), href: z.string() })).optional(),
+       note: z.string().optional(),
+      })
+     ),
+    })
+   )
+   .optional(),
+ }),
+});
+
 export const collections = {
- artists,
  albums,
  magazine,
  interview,
  feature,
+ home,
+ contact,
 };

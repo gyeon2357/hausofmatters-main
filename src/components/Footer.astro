@@ -1,5 +1,12 @@
 ---
 import Separator from "../components/Separator.astro";
+import { getEntry } from "astro:content";
+
+const contactEntry = await getEntry("contact", "contact");
+const mail = contactEntry?.data.mail || "khlhomofficial@gmail.com";
+const instagram = contactEntry?.data.instagram || "https://www.instagram.com/hausofmatters/";
+const instagramHandle = instagram.replace(/^https?:\/\/(www\.)?instagram\.com\//, "").replace(/\/$/, "");
+const copyright = contactEntry?.data.footerCopyright || "© 2026 Hausofmatters All Rights Reserved.";
 ---
 
 <Separator />
@@ -7,12 +14,12 @@ import Separator from "../components/Separator.astro";
  <button id="footer-top-btn" type="button" class="nav-link footer-top-btn" aria-label="맨 위로">Back to Top</button>
 
  <p>Instagram</p>
- <div><p><a href="https://www.instagram.com/hausofmatters/">@HAUSOFMATTERS</a></p></div>
+ <div><p><a href={instagram}>@{instagramHandle.toUpperCase()}</a></p></div>
 
  <p>Mail</p>
- <div><p><a href="mailto:khlhomofficial@gmail.com">khlhomofficial@gmail.com</a></p></div>
+ <div><p><a href={`mailto:${mail}`}>{mail}</a></p></div>
 
- <h2>© 2026 Hausofmatters All Rights Reserved.</h2>
+ <h2>{copyright}</h2>
 </footer>
 
 <style>

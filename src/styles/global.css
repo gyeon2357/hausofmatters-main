@@ -25,7 +25,7 @@
  height: 2.25rem;
  background: url("/images/logo-gif.webp") no-repeat 0 0;
  background-size: 11800%;
- animation: logo-spin 2.5s infinite steps(117);
+ animation: logo-spin 10s infinite steps(117);
 }
 
 [data-theme="dark"] .animated-logo {
@@ -779,7 +779,6 @@ dd {
  font-size: var(--font-size-xs);
  font-weight: 400;
 
- text-transform: uppercase;
  padding: 0.15em 0.35em 0.1rem;
  border: 1px solid currentColor;
 
@@ -1011,8 +1010,6 @@ mark {
 }
 
 .result-type {
- text-transform: uppercase;
-
  opacity: 0.45;
  padding-top: 0.15rem;
  white-space: nowrap;
@@ -1071,7 +1068,6 @@ mark {
 
  font-size: var(--font-size-s);
  font-weight: 400;
- text-transform: uppercase;
 }
 
 .match-value {

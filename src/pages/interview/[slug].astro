@@ -16,23 +16,16 @@ export async function getStaticPaths() {
 }
 
 const { interview, allinterview } = Astro.props;
-const allArtists = await getCollection("artists");
 const { Content } = await render(interview);
 
-const artist = allArtists.find(a => a.id === interview.id);
+const stageName = interview.data.artist ?? interview.id;
 
-const stageName =
-  interview.data.artist ??
-  artist?.data.stage_name ??
-  interview.id;
-
-const genre = artist?.data.genre ?? "";
 const dateStr = new Date(interview.data.date).toLocaleDateString("ko-KR", {
  year: "numeric",
  month: "long",
  day: "numeric",
 });
-const coverSrc = interview.data.coverImage?.src ?? artist?.data.image?.src ?? "";
+const coverSrc = interview.data.coverImage?.src ?? "";
 const coverAlt = interview.data.coverImage?.alt ?? stageName;
 
 const title = `Hausofmatters - Interview: ${stageName}`;
@@ -42,35 +35,29 @@ const relatedInterviews = allinterview
  .filter(i => i.data.published && i.id !== interview.id)
  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
  .slice(0, 3)
- .map(i => {
-  const relArtist = allArtists.find(a => a.id === i.id);
-  return {
-   href: `/interview/${i.id}`,
-   title: i.data.artist ?? relArtist?.data.stage_name ?? i.id,
-   image: i.data.coverImage?.src ?? relArtist?.data.image?.src,
-   imageAlt: i.data.coverImage?.alt,
-  };
- });
+ .map(i => ({
+  href: `/interview/${i.id}`,
+  title: i.data.artist ?? i.id,
+  image: i.data.coverImage?.src,
+  imageAlt: i.data.coverImage?.alt,
+ }));
 ---
 
 <BaseLayout title={title} description={seoDescription} ogImage={coverSrc || undefined}>
  {
   coverSrc && (
-   <div class="interview-cover">
+   <div class="interview-cover full-bleed">
     <img src={coverSrc} alt={coverAlt} />
    </div>
   )
  }
 
  <header class="interview-header">
-  <p class="interview-label">HAUS OF interview</p>
+  <p class="interview-label">HAUS OF Interview</p>
   <h1>{stageName}</h1>
   <p class="interview-meta">
-   <span>{genre}</span>
-   <span class="sep">·</span>
    <span>{dateStr}</span>
   </p>
-  <a class="nav-link" href="/interview">Back to Interview</a>
  </header>
 
  <Separator />
@@ -78,7 +65,8 @@ const relatedInterviews = allinterview
  <div class="interview-body">
   <Content />
   <Share title={stageName} />
-  <RelatedGrid title="Related Interview" items={relatedInterviews} />
+  <RelatedGrid title="Other Interview" items={relatedInterviews} />
+  <a class="nav-link interview-back" href="/interview">Back to Interview</a>
  </div>
 </BaseLayout>
 
@@ -103,8 +91,7 @@ const relatedInterviews = allinterview
  }
 
  .interview-label {
-  margin: 0 0 0.5rem;
-  text-transform: uppercase;
+  margin: 0 0 0.15rem;
  }
 
  .interview-header h1 {
@@ -118,11 +105,11 @@ const relatedInterviews = allinterview
   opacity: 0.7;
  }
 
- .interview-header .nav-link {
-  display: inline-block;
+ .interview-back {
+  display: block;
+  width: fit-content;
+  margin: 2.5rem auto 0;
  }
-
- .sep { opacity: 0.5; }
 
  .interview-body {
   margin: 1rem auto 6rem;
@@ -144,6 +131,7 @@ const relatedInterviews = allinterview
 
  .interview-body :global(p) {
   margin: 0 0 0.75rem;
+  font-size: var(--font-size-base);
   line-height: 1.8;
   letter-spacing: -0.25px;
   padding-left: 0.75rem;

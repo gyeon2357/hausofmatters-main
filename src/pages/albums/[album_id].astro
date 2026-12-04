@@ -39,21 +39,7 @@ const nextAlbum = hasAlbumSiblings
  ? sameCategoryAlbums[(currentAlbumIndex - 1 + sameCategoryAlbums.length) % sameCategoryAlbums.length]
  : undefined;
 
-const rawArtist = album.data.artist as unknown;
-const artistId: string | undefined =
- typeof rawArtist === "string"
-  ? rawArtist
-  : typeof rawArtist === "object" && rawArtist !== null && "id" in rawArtist
-    ? (rawArtist as { id: string }).id
-    : undefined;
-
-let artistName: string | undefined = artistId;
-if (artistId) {
- try {
-  const artistEntry = await getEntry("artists", artistId);
-  if (artistEntry) artistName = artistEntry.data.stage_name;
- } catch {}
-}
+const artistName = album.data.artist;
 
 let magazineHref: string | undefined;
 if (album.data.magazine) {
@@ -73,7 +59,7 @@ const seoDescription = artistName ? `${artistName} — ${album.data.name}` : alb
  <section>
   <header class="title-header">
    <h1>
-    {album.data.recommended && <span class="pick-badge">pick</span>}
+    {album.data.recommended && <span class="pick-badge">Pick</span>}
     {album.data.name}
     {artistName && <span class="faded">by {artistName}</span>}
    </h1>

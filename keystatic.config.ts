@@ -1,4 +1,4 @@
-import { config, fields, collection } from "@keystatic/core";
+import { config, fields, collection, singleton } from "@keystatic/core";
 
 // Default slugify (@sindresorhus/slugify) transliterates Latin accents but
 // drops Hangul entirely, so a pure-Korean title would generate an empty
@@ -29,6 +29,92 @@ const storage =
 export default config({
   storage,
 
+  ui: {
+    navigation: {
+      콘텐츠: ["magazine", "album", "interview", "feature"],
+      페이지: ["home", "contact"],
+    },
+  },
+
+  singletons: {
+    // ── Home (상단 배너 수동 설정) ──
+    home: singleton({
+      label: "Home",
+      path: "src/data/home",
+      format: { data: "yaml" },
+      schema: {
+        bannerText: fields.text({
+          label: "상단 배너 문구",
+          description: "비워두면 최신 매거진/인터뷰를 자동으로 보여줍니다. 입력하면 이 문구가 고정으로 노출되고 자동 추천은 꺼집니다.",
+          validation: { isRequired: false },
+        }),
+        bannerLink: fields.text({
+          label: "상단 배너 링크",
+          description: "배너 클릭 시 이동할 경로. ex) /magazine/hom-42",
+          validation: { isRequired: false },
+        }),
+      },
+    }),
+
+    // ── Contact / About 페이지 ──
+    contact: singleton({
+      label: "Contact",
+      path: "src/data/contact",
+      format: { data: "yaml" },
+      schema: {
+        introText: fields.text({
+          label: "팀 소개 문구",
+          multiline: true,
+        }),
+        contactIntro: fields.text({
+          label: "컨택트 소개 문구",
+          multiline: true,
+        }),
+        mail: fields.text({ label: "이메일" }),
+        instagram: fields.text({
+          label: "인스타그램 링크",
+          description: "ex) https://www.instagram.com/hausofmatters/",
+        }),
+        footerCopyright: fields.text({
+          label: "푸터 저작권 문구",
+          description: "ex) © 2026 Hausofmatters All Rights Reserved.",
+        }),
+        groups: fields.array(
+          fields.object({
+            label: fields.text({ label: "그룹명", description: "ex) Directors, Designers, HOM Editors" }),
+            members: fields.array(
+              fields.object({
+                name: fields.text({ label: "이름" }),
+                bio: fields.text({ label: "소개", multiline: true }),
+                image: fields.object(
+                  {
+                    src: fields.image({
+                      label: "이미지 업로드",
+                      directory: "public/images/profile",
+                      publicPath: "/images/profile/",
+                    }),
+                    alt: fields.text({ label: "대체 텍스트 (선택)" }),
+                  },
+                  { label: "프로필 이미지" }
+                ),
+                links: fields.array(
+                  fields.object({
+                    label: fields.text({ label: "라벨", description: "ex) instagram, blog" }),
+                    href: fields.text({ label: "링크" }),
+                  }),
+                  { label: "링크", itemLabel: props => props.fields.label.value || "링크" }
+                ),
+                note: fields.text({ label: "비고 (선택)", validation: { isRequired: false } }),
+              }),
+              { label: "멤버", itemLabel: props => props.fields.name.value || "멤버" }
+            ),
+          }),
+          { label: "그룹", itemLabel: props => props.fields.label.value || "그룹" }
+        ),
+      },
+    }),
+  },
+
   collections: {
     // ── Magazine ──────────────────────────
     magazine: collection({
@@ -37,6 +123,7 @@ export default config({
       format: { data: "yaml" },
       slugField: "pageName",
       parseSlugForSort: numericSlugSort,
+      columns: ["category", "date"],
       schema: {
         pageName: fields.slug({
           name: {
@@ -89,6 +176,7 @@ export default config({
       path: "src/data/albums/*",
       format: { contentField: "body" },
       slugField: "name",
+      columns: ["category", "release"],
       schema: {
         name: fields.slug({
           name: { label: "앨범명" },
@@ -100,7 +188,6 @@ export default config({
         }),
         artist: fields.text({
           label: "아티스트",
-          description: "artists 폴더 파일이 있으면 파일명(ID)을, 없으면 이름 직접 입력",
         }),
         release: fields.date({ label: "발매일 ✱" }),
         category: fields.select({
@@ -157,6 +244,7 @@ export default config({
       path: "src/data/interview/*",
       format: { contentField: "body" },
       slugField: "artist",
+      columns: ["date"],
       schema: {
         artist: fields.slug({
           name: {
@@ -199,6 +287,7 @@ export default config({
       path: "src/data/feature/*",
       format: { contentField: "body" },
       slugField: "title",
+      columns: ["date"],
       schema: {
         title: fields.slug({
           name: {

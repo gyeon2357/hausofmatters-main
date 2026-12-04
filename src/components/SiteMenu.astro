@@ -16,10 +16,10 @@ import TextSlider from "../components/TextSlider.astro";
    <a href="/magazine/" data-astro-prefetch><TextSlider content="Magazine" /></a>
    <ul class="site-nav-sublinks">
     <li>
-     <a href="/magazine/hom" data-astro-prefetch>HOM <span class="site-nav-subtext">국내힙합매거진</span></a>
+     <a href="/magazine#hom" data-astro-prefetch>HOM <span class="site-nav-subtext">국내힙합매거진</span></a>
     </li>
     <li>
-     <a href="/magazine/w-hom" data-astro-prefetch>w/HOM <span class="site-nav-subtext">해외힙합매거진</span></a>
+     <a href="/magazine#w-hom" data-astro-prefetch>w/HOM <span class="site-nav-subtext">해외힙합매거진</span></a>
     </li>
    </ul>
   </li>
@@ -27,10 +27,10 @@ import TextSlider from "../components/TextSlider.astro";
    <a href="/albums/" data-astro-prefetch><TextSlider content="Album" /></a>
    <ul class="site-nav-sublinks">
     <li>
-     <a href="/albums/hom" data-astro-prefetch>국내리뷰</a>
+     <a href="/albums#hom" data-astro-prefetch>국내리뷰</a>
     </li>
     <li>
-     <a href="/albums/w-hom" data-astro-prefetch>해외리뷰</a>
+     <a href="/albums#w-hom" data-astro-prefetch>해외리뷰</a>
     </li>
    </ul>
   </li>
@@ -110,6 +110,12 @@ import TextSlider from "../components/TextSlider.astro";
   padding: 0;
  }
 
+ @media (min-width: 769px) {
+  .site-nav-links {
+   gap: 0.5rem;
+  }
+ }
+
  .site-nav-links a {
   font-size: var(--font-size-base);
   font-weight: 400;
@@ -128,6 +134,13 @@ import TextSlider from "../components/TextSlider.astro";
   list-style: none;
   margin: 0.75rem 0 0;
   padding: 0 0 0 1rem;
+ }
+
+ @media (min-width: 769px) {
+  .site-nav-sublinks {
+   gap: 0.3rem;
+   margin: 0.4rem 0 0;
+  }
  }
 
  .site-nav-sublinks a {
@@ -155,6 +168,13 @@ import TextSlider from "../components/TextSlider.astro";
   gap: 0.75rem;
   padding-top: 1rem;
   border-top: 1px solid var(--border-color);
+ }
+
+ @media (min-width: 769px) {
+  .site-nav-utility {
+   gap: 0.5rem;
+   padding-top: 0.75rem;
+  }
  }
 
  .site-nav-utility a {
@@ -186,15 +206,16 @@ import TextSlider from "../components/TextSlider.astro";
    display: flex;
    flex-direction: column;
    position: fixed;
-   inset: 0;
+   top: calc(var(--banner-h) + var(--mobile-topbar-h));
+   left: 0;
+   right: 0;
    width: 100vw;
    max-width: none;
-   height: 100vh;
-   max-height: none;
+   height: auto;
+   max-height: calc(100vh - var(--banner-h) - var(--mobile-topbar-h));
+   overflow-y: auto;
    z-index: 200;
-   /* Clear the fixed top-bar logo (Header.astro/.mobile-fixed-logo), which
-      stays visible above this overlay. */
-   padding-top: calc(var(--banner-h) + 3.75rem);
+   border-top: 1px solid var(--border-color);
   }
 
   .site-nav-close {
@@ -288,6 +309,20 @@ import TextSlider from "../components/TextSlider.astro";
    "keydown",
    e => {
     if (e.key === "Escape" && dialog!.open && !isDesktop()) closeMobile();
+   },
+   { signal: sig }
+  );
+
+  // The mobile overlay now only covers the upper part of the screen, so a
+  // tap elsewhere on the page no longer lands on the dialog element itself -
+  // close explicitly on any outside click instead.
+  document.addEventListener(
+   "click",
+   e => {
+    if (isDesktop() || !dialog!.open) return;
+    const target = e.target as Node;
+    if (dialog!.contains(target) || btn!.contains(target)) return;
+    closeMobile();
    },
    { signal: sig }
   );

@@ -35,14 +35,6 @@ tint. It must be kept in sync with the page's actual background color, both:
 If these fall out of sync, content can visually bleed through a
 mismatched status-bar color during scroll overscroll/bounce.
 
-## Tooltip motion sensitivity
-
-The artist-grid hover tooltip (`src/scripts/tooltip.js`) does not
-initialize when `prefers-reduced-motion: reduce` is set. It's a
-cursor-following tooltip with slide animations, which can be uncomfortable
-for motion-sensitive users, so it's skipped outright rather than just
-having its animations shortened.
-
 ## Preloader (`src/scripts/preloader.js`)
 
 Uses `sessionStorage.getItem('preloadComplete')` to only show the loading

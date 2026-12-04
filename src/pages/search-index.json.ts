@@ -4,15 +4,12 @@ import fs from "fs";
 import path from "path";
 
 export const GET: APIRoute = async () => {
- const [albums, magazine, interviews, features, artists] = await Promise.all([
+ const [albums, magazine, interviews, features] = await Promise.all([
   getCollection("albums"),
   getCollection("magazine"),
   getCollection("interview"),
   getCollection("feature"),
-  getCollection("artists"),
  ]);
-
- const artistMap = new Map(artists.map(a => [a.id, a.data.stage_name]));
 
  type SearchItem = {
   type: string;
@@ -48,18 +45,8 @@ export const GET: APIRoute = async () => {
 
  // ── Albums ──────────────────────────────────────────────
  for (const album of albums) {
-  const rawArtist = album.data.artist as unknown;
-  const artistId =
-   typeof rawArtist === "string"
-    ? rawArtist
-    : typeof rawArtist === "object" && rawArtist !== null && "id" in rawArtist
-      ? (rawArtist as { id: string }).id
-      : undefined;
-
-  const artistName = artistId ? (artistMap.get(artistId) ?? artistId) : undefined;
-
   const fields: Record<string, string> = {};
-  if (artistName) fields["Artist"] = artistName;
+  if (album.data.artist) fields["Artist"] = album.data.artist;
   if (album.data.category) fields["Category"] = album.data.category;
   if (album.data.editor) fields["Editor"] = album.data.editor;
   if (album.data.release) fields["Release"] = new Date(album.data.release).toLocaleDateString("ko-KR");
@@ -104,15 +91,12 @@ export const GET: APIRoute = async () => {
  for (const interview of interviews.filter(i => i.data.published)) {
   // artist 필드 = 표시명 (ex. "DJ POOL"), interview.id = 파일명 (ex. "djpool")
   const displayName = interview.data.artist ?? interview.id;
-  // artists 컬렉션 연결은 파일명(interview.id)으로
-  const artist = artists.find(a => a.id === interview.id);
 
   const fields: Record<string, string> = {};
   fields["Artist"] = displayName;
-  if (artist?.data.genre) fields["Genre"] = artist.data.genre;
   if (interview.data.date) fields["Date"] = new Date(interview.data.date).toLocaleDateString("ko-KR");
 
-  const image = interview.data.coverImage?.src ?? artist?.data.image?.src ?? undefined;
+  const image = interview.data.coverImage?.src ?? undefined;
 
   // 인터뷰 본문 (Q&A 텍스트)
   const interviewBody = readBodyText("interview", interview.id);

@@ -20,8 +20,8 @@ const resolve = (entry: (typeof magazineEntries)[number]) => ({
  image: entry.data.image ?? { src: `/images/magazine/thumb/${entry.id}.jpg`, alt: entry.id },
 });
 
-const homEntries = magazineEntries.filter(e => e.data.category === "hom").slice(0, 4);
-const whomEntries = magazineEntries.filter(e => e.data.category === "w-hom").slice(0, 4);
+const homEntries = magazineEntries.filter(e => e.data.category === "hom");
+const whomEntries = magazineEntries.filter(e => e.data.category === "w-hom");
 ---
 
 <BaseLayout title={title}>
@@ -31,12 +31,11 @@ const whomEntries = magazineEntries.filter(e => e.data.category === "w-hom").sli
  <Separator />
 
  <div class="magazine-page">
-  <section>
+  <section id="hom">
    <div class="section-header">
     <h3 class="section-title">HOM</h3>
-    <a class="nav-link" href="/magazine/hom">View All</a>
    </div>
-   <ul class="grid">
+   <ul class="grid" data-load-more="4">
     {
      homEntries.map(entry => {
       const { title: t, slug, image } = resolve(entry);
@@ -61,19 +60,16 @@ const whomEntries = magazineEntries.filter(e => e.data.category === "w-hom").sli
      })
     }
    </ul>
-   <a href="/magazine/hom" class="load-more-btn" data-astro-prefetch>더보기</a>
+   <button type="button" class="load-more-btn" data-load-more-btn>더보기</button>
   </section>
 
   {
    whomEntries.length > 0 && (
-    <section>
+    <section id="w-hom">
      <div class="section-header">
       <h3 class="section-title">w/HOM</h3>
-      <a class="nav-link" href="/magazine/w-hom">
-       View All
-      </a>
      </div>
-     <ul class="grid">
+     <ul class="grid" data-load-more="4">
       {whomEntries.map(entry => {
        const { title: t, slug, image } = resolve(entry);
        return (
@@ -96,12 +92,14 @@ const whomEntries = magazineEntries.filter(e => e.data.category === "w-hom").sli
        );
       })}
      </ul>
-     <a href="/magazine/w-hom" class="load-more-btn" data-astro-prefetch>더보기</a>
+     <button type="button" class="load-more-btn" data-load-more-btn>더보기</button>
     </section>
    )
   }
  </div>
 </BaseLayout>
+
+<script src="../scripts/loadMore.js"></script>
 
 <style>
  .magazine-page {
