@@ -119,16 +119,6 @@ html.overlay-open #cross-promo-popup {
  font-display: swap;
 }
 
-@font-face {
- font-family: "Pretendard";
- src:
-  url("/fonts/Pretendard-SemiBold.subset.woff2") format("woff2"),
-  url("/fonts/Pretendard-SemiBold.subset.woff") format("woff");
- font-weight: 600;
- font-style: normal;
- font-display: swap;
-}
-
 :root {
  font-size: 16px;
  --color-text: #000;
@@ -214,6 +204,20 @@ body {
   filter: blur(5px);
   pointer-events: none;
  }
+}
+
+strong,
+b {
+ font-weight: 400;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+ font-weight: 400;
 }
 
 body > * {
@@ -490,11 +494,11 @@ figure.video-embed iframe {
 }
 
 .track {
- font-weight: 600;
+ font-weight: 400;
 }
 
 .editor {
- font-weight: 600;
+ font-weight: 400;
 }
 
 .related {
@@ -503,7 +507,7 @@ figure.video-embed iframe {
 }
 
 .related h5 {
- font-weight: 600;
+ font-weight: 400;
 }
 
 .related-list {
@@ -514,7 +518,7 @@ figure.video-embed iframe {
  margin: 0;
  padding: 0;
 
- font-weight: 600;
+ font-weight: 400;
 }
 
 .related-list a {
@@ -602,7 +606,7 @@ dl {
 }
 
 dt {
- font-weight: bold;
+ font-weight: 400;
  grid-column: 1;
 }
 
@@ -625,7 +629,7 @@ dd {
  row-gap: 0.5rem;
 
  font-family: var(--info-font);
- font-weight: 600;
+ font-weight: 400;
  line-height: 1.4;
  font-size: var(--font-size-l);
 
@@ -773,7 +777,7 @@ dd {
 .pick-badge {
  display: inline-block;
  font-size: var(--font-size-xs);
- font-weight: 600;
+ font-weight: 400;
 
  text-transform: uppercase;
  padding: 0.15em 0.35em 0.1rem;
@@ -871,12 +875,12 @@ dd {
 }
 
 .current {
- font-weight: 600;
+ font-weight: 400;
 }
 
 .related-link {
  display: inline-block;
- font-weight: 600;
+ font-weight: 400;
  font-size: var(--font-size-s);
  opacity: 0.8;
  text-decoration: none;
@@ -934,7 +938,7 @@ dd {
  color: var(--color-bg);
  padding: 0.5em 1.2em;
  font-size: var(--font-size-xs);
- font-weight: 600;
+ font-weight: 400;
  opacity: 0;
  pointer-events: none;
  transition:
@@ -1022,7 +1026,7 @@ mark {
 }
 
 .result-title {
- font-weight: 600;
+ font-weight: 400;
 }
 
 .result-image {
@@ -1066,7 +1070,7 @@ mark {
  flex-shrink: 0;
 
  font-size: var(--font-size-s);
- font-weight: 600;
+ font-weight: 400;
  text-transform: uppercase;
 }
 
