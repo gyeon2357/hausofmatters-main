@@ -1,0 +1,22 @@
+---
+// Legacy URL shim: the old site (hausofmatters.com) deep-linked straight to
+// an issue's flipbook via a hash, e.g. /magazine/hom/#32. The hash fragment
+// never reaches the server, so it can only be read and redirected client-side.
+const title = "Hausofmatters - Magazine / HOM";
+---
+
+<!doctype html>
+<html lang="ko">
+ <head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex" />
+  <title>{title}</title>
+  <script is:inline>
+   (function () {
+    var n = parseInt(window.location.hash.replace(/^#/, ""), 10);
+    window.location.replace(n > 0 ? "/magazine/hom-" + n : "/magazine#hom");
+   })();
+  </script>
+ </head>
+ <body></body>
+</html>
