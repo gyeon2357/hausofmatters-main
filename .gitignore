@@ -26,5 +26,6 @@ pnpm-debug.log*
 # Visual Studio Code settings
 .vscode/
 .vercel
+.wrangler/
 
 node_modules

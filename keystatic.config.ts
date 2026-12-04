@@ -21,10 +21,13 @@ function numericSlugSort(slug: string) {
   return `${prefix}${num.padStart(6, "0")}`;
 }
 
-const storage =
-  process.env.NODE_ENV === "production"
-    ? ({ kind: "github", repo: "gyeon2357/hausofmatters-main" } as const)
-    : ({ kind: "local" } as const);
+// import.meta.env.PROD is inlined by Vite at build time, unlike
+// process.env.NODE_ENV, which isn't reliably populated at runtime on every
+// platform (e.g. Cloudflare Pages Functions needs the `nodejs_compat`
+// compatibility flag just to get a `process.env` at all).
+const storage = import.meta.env.PROD
+  ? ({ kind: "github", repo: "gyeon2357/hausofmatters-main" } as const)
+  : ({ kind: "local" } as const);
 
 export default config({
   storage,

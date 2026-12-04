@@ -1,0 +1,4 @@
+name = "hausofmatters-main"
+compatibility_date = "2026-12-04"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "./dist"
