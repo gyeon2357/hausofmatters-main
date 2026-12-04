@@ -146,7 +146,10 @@ const relatedInterviews = allinterview
 
  .interview-body :global(p) {
   margin: 0 0 0.75rem;
-  font-size: var(--font-size-base);
+  /* One step up from the site's flat --font-size-base (0.75rem) - the
+     scale's l/xl/2xl steps are all the same 0.75rem, so a literal bump
+     is used instead of one of those shared variables. */
+  font-size: 0.875rem;
   line-height: 1.8;
   letter-spacing: -0.25px;
   padding-left: 0.75rem;
