@@ -1,4 +1,7 @@
-introText: 팀 KHL은 블랙뮤직을 사랑하는 장르팬들이 모여 결성한 매거진 팀입니다. 음악에 대한 애정을 바탕으로 앨범 소개, 리뷰, 인터뷰, 칼럼 등 다양한 형식의 글을 통해 아티스트와 앨범, 그리고 그 음악이 담고 있는 의미를 기록해나가고 있습니다. 단순한 정보 전달을 넘어, 팀원 각자의 개성을 담아 블랙뮤직을 둘러싼 다채로운 풍경을 함께 담아내보려 합니다.
+introText: >-
+  팀 KHL은 블랙뮤직을 사랑하는 장르팬들이 모여 결성한 매거진 팀입니다. 음악에 대한 애정을 바탕으로 앨범 소개, 리뷰, 인터뷰, 칼럼 등
+  다양한 형식의 글을 통해 아티스트와 앨범, 그리고 그 음악이 담고 있는 의미를 기록해나가고 있습니다. 단순한 정보 전달을 넘어, 팀원 각자의
+  개성을 담아 블랙뮤직을 둘러싼 다채로운 풍경을 함께 담아내보려 합니다.
 contactIntro: 오픈 마인드로 다양한 제안을 검토하고 있습니다. 언제든 편하게 메시지 남겨주세요.
 mail: khlhomofficial@gmail.com
 instagram: https://www.instagram.com/hausofmatters/
@@ -9,7 +12,7 @@ groups:
       - name: blvckmvtter
         bio: 私と同じ炎を持った君がいるということを
         image:
-          src: /images/profile/profile-14.jpg
+          src: /images/profile/groups/0/members/0/image/src.jpg
           alt: blvckmvtter
         links:
           - label: instagram
@@ -17,7 +20,7 @@ groups:
       - name: 쟈이즈
         bio: 대충 쓰고 있으니 정성스럽게 읽어주시면 감사드리겠습니다.
         image:
-          src: /images/profile/profile-10.jpg
+          src: /images/profile/groups/0/members/1/image/src.jpg
           alt: 쟈이즈
         links:
           - label: instagram
@@ -29,7 +32,7 @@ groups:
           공 : 공자
           ZA : 자녀없음
         image:
-          src: /images/profile/logo.png
+          src: /images/profile/groups/0/members/2/image/src.png
           alt: 공ZA
         links:
           - label: instagram
@@ -37,7 +40,7 @@ groups:
       - name: denim
         bio: 안녕하세요? 오늘도 즐거운 하루입니다.
         image:
-          src: /images/profile/profile-16.jpg
+          src: /images/profile/groups/0/members/3/image/src.jpg
           alt: denim
         links:
           - label: instagram
@@ -47,7 +50,7 @@ groups:
       - name: nhana
         bio: Certified Layout Boy
         image:
-          src: /images/profile/profile-12.png
+          src: /images/profile/groups/1/members/0/image/src.png
           alt: nhana
         links:
           - label: instagram
@@ -55,19 +58,21 @@ groups:
       - name: 산소
         bio: 인생이 트랩소울
         image:
-          src: /images/profile/logo.png
+          src: /images/profile/groups/1/members/1/image/src.png
           alt: 산소
+        links: []
       - name: 잠소
         bio: 「명사」 가만히 웃음
         image:
-          src: /images/profile/profile-18.png
+          src: /images/profile/groups/1/members/2/image/src.png
           alt: 잠소
+        links: []
   - label: HOM Editors
     members:
       - name: Alonso2000
         bio: 重山, 영원한 음악 딜레탕트
         image:
-          src: /images/profile/profile-3.jpg
+          src: /images/profile/groups/2/members/0/image/src.jpg
           alt: Alonso2000
         links:
           - label: instagram
@@ -77,7 +82,7 @@ groups:
       - name: Devi Ken
         bio: Art is long
         image:
-          src: /images/profile/logo.png
+          src: /images/profile/groups/2/members/1/image/src.png
           alt: Devi Ken
         links:
           - label: instagram
@@ -85,7 +90,7 @@ groups:
       - name: loding
         bio: 국힙 언더씬 매니아 겸 the draft 담당 에디터, a는 빼먹은거 맞습니다.
         image:
-          src: /images/profile/profile-5.jpg
+          src: /images/profile/groups/2/members/2/image/src.jpg
           alt: loding
         links:
           - label: instagram
@@ -93,7 +98,7 @@ groups:
       - name: nicolas
         bio: 고쳐 쓴 생각
         image:
-          src: /images/profile/profile-11.jpg
+          src: /images/profile/groups/2/members/3/image/src.jpg
           alt: nicolas
         links:
           - label: instagram
@@ -103,7 +108,7 @@ groups:
       - name: WestCastle
         bio: 음악을 읽고 씁니다.
         image:
-          src: /images/profile/profile-6.jpg
+          src: /images/profile/groups/2/members/4/image/src.jpg
           alt: WestCastle
         links:
           - label: instagram
@@ -111,7 +116,7 @@ groups:
       - name: writersglock
         bio: I got that writersglock so come to my block
         image:
-          src: /images/profile/profile-13.jpg
+          src: /images/profile/groups/2/members/5/image/src.jpg
           alt: writersglock
         links:
           - label: instagram
@@ -121,7 +126,7 @@ groups:
       - name: 감상주의(KMSNJUI)
         bio: 성덕은 (어쩌면 정말로) 언제나 이긴다
         image:
-          src: /images/profile/profile-4.jpg
+          src: /images/profile/groups/3/members/0/image/src.jpg
           alt: 감상주의(KMSNJUI)
         links:
           - label: brunch
@@ -130,7 +135,7 @@ groups:
       - name: 류지모토
         bio: 음악업계에 몸담고 있는 직장인 에디터 류지모토입니다. 콰지모토보다 귀여운 돼지를 더 좋아합니다.
         image:
-          src: /images/profile/profile-8.jpg
+          src: /images/profile/groups/3/members/1/image/src.jpg
           alt: 류지모토
         links:
           - label: instagram
@@ -138,7 +143,7 @@ groups:
       - name: 예리
         bio: 예리하게 슬기롭게
         image:
-          src: /images/profile/profile-19.jpg
+          src: /images/profile/groups/3/members/2/image/src.jpg
           alt: 예리
         links:
           - label: instagram
@@ -146,7 +151,7 @@ groups:
       - name: 온암
         bio: 흩어지고 있습니다
         image:
-          src: /images/profile/profile-1.jpg
+          src: /images/profile/groups/3/members/3/image/src.jpg
           alt: 온암
         links:
           - label: instagram
@@ -156,7 +161,7 @@ groups:
       - name: 자카
         bio: 음악을 정말 좋아해요
         image:
-          src: /images/profile/profile-9.jpg
+          src: /images/profile/groups/3/members/4/image/src.jpg
           alt: 자카
         links:
           - label: instagram
@@ -166,7 +171,7 @@ groups:
       - name: moogsick
         bio: moog 신스 쓴 sick한 music이 최고야
         image:
-          src: /images/profile/profile-20.jpg
+          src: /images/profile/groups/3/members/5/image/src.jpg
           alt: moogsick
         links:
           - label: instagram
@@ -174,7 +179,7 @@ groups:
       - name: SONGCHICO
         bio: '''음악을 즐기는 방법'''
         image:
-          src: /images/profile/profile-2.png
+          src: /images/profile/groups/3/members/6/image/src.png
           alt: SONGCHICO
         links:
           - label: instagram
@@ -182,7 +187,7 @@ groups:
       - name: SRUKSAN
         bio: I'm Ennui.
         image:
-          src: /images/profile/profile-7.jpg
+          src: /images/profile/groups/3/members/7/image/src.jpg
           alt: SRUKSAN
         links:
           - label: instagram
