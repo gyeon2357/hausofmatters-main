@@ -103,8 +103,12 @@ import SiteMenu from "../components/SiteMenu.astro";
   document.documentElement.style.setProperty("--mobile-topbar-h", isMobile ? `${bar.offsetHeight}px` : "0px");
  }
 
+ function getBanner() {
+  return document.getElementById("announcement-banner") ?? document.getElementById("cross-promo-popup");
+ }
+
  function syncBannerHeight() {
-  const banner = document.getElementById("announcement-banner");
+  const banner = getBanner();
   document.documentElement.style.setProperty("--banner-h", banner ? `${banner.offsetHeight}px` : "0px");
  }
 
@@ -126,7 +130,7 @@ import SiteMenu from "../components/SiteMenu.astro";
   // ResizeObserver (not just a one-shot measurement) catches every height
   // change - font loading reflow, text wrapping, a newer/longer banner
   // item - not only window resizes.
-  const banner = document.getElementById("announcement-banner");
+  const banner = getBanner();
   if (banner) {
    const bannerObserver = new ResizeObserver(syncBannerHeight);
    bannerObserver.observe(banner);
