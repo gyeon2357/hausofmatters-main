@@ -5,8 +5,19 @@ const title = "Hausofmatters - 404";
 ---
 
 <BaseLayout title={title}>
-  <div class="content content--page">
+  <div class="content content--page not-found">
     <h1>404</h1>
     <p>page not found</p>
   </div>
 </BaseLayout>
+
+<style>
+  /* .content's grid-area:content (global.css) is meant for use inside
+     .content-wrap's own "img"/"content" grid areas. Used standalone here,
+     that undefined named area resolves grid-column to auto and escapes
+     main's `main > * { grid-column: 2 }` centering rule, which is why the
+     box was pinned to the left gutter with its text overflowing rightward. */
+  .not-found {
+    grid-column: 2;
+  }
+</style>

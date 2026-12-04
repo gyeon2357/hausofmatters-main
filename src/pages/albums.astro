@@ -9,8 +9,8 @@ const allAlbums = await getCollection("albums");
 
 const sorted = allAlbums.sort((a, b) => new Date(b.data.release).getTime() - new Date(a.data.release).getTime());
 
-const domesticAlbums = sorted.filter(a => a.data.category === "hom").slice(0, 6);
-const intlAlbums = sorted.filter(a => a.data.category === "w-hom").slice(0, 6);
+const domesticAlbums = sorted.filter(a => a.data.category === "hom");
+const intlAlbums = sorted.filter(a => a.data.category === "w-hom");
 
 function excerpt(markdown: string, maxLength = 140): string {
  const plain = markdown
@@ -36,6 +36,7 @@ const makeCard = (album: (typeof allAlbums)[number], index: number) => {
   })(),
   featured: index === 0,
   review: index === 0 ? excerpt(album.body ?? "") : "",
+  recommended: album.data.recommended ?? false,
  };
 };
 
@@ -50,12 +51,11 @@ const intlCards = intlAlbums.map(makeCard);
  <Separator />
 
  <div class="albums-page">
-  <section>
+  <section id="hom">
    <div class="section-header">
     <h3 class="section-title">국내리뷰</h3>
-    <a class="nav-link" href="/albums/hom">View All</a>
    </div>
-   <div class="album-grid">
+   <div class="album-grid" data-load-more="6">
     {
      domesticCards.map(card => (
       <a class:list={["album-card", { "album-card--featured": card.featured }]} href={card.href} data-name={card.name} data-astro-prefetch>
@@ -63,7 +63,10 @@ const intlCards = intlAlbums.map(makeCard);
         <img class="fade-in" loading="lazy" src={card.imageSrc} alt={card.imageAlt} />
        </div>
        <div class="meta">
-        <span class="meta-title">{card.name}</span>
+        <span class="meta-title">
+         {card.recommended && <span class="pick-badge">Pick</span>}
+         {card.name}
+        </span>
         <span class="meta-date">{card.year}</span>
        </div>
        {card.featured && card.review && <p class="album-review">{card.review}</p>}
@@ -71,38 +74,40 @@ const intlCards = intlAlbums.map(makeCard);
      ))
     }
    </div>
-   <a href="/albums/hom" class="load-more-btn" data-astro-prefetch>더보기</a>
+   <button type="button" class="load-more-btn" data-load-more-btn>더보기</button>
   </section>
 
   {
    intlCards.length > 0 && (
-    <section>
+    <section id="w-hom">
      <div class="section-header">
       <h3 class="section-title">해외리뷰</h3>
-      <a class="nav-link" href="/albums/w-hom">
-       View All
-      </a>
      </div>
-     <div class="album-grid">
+     <div class="album-grid" data-load-more="6">
       {intlCards.map(card => (
        <a class:list={["album-card", { "album-card--featured": card.featured }]} href={card.href} data-name={card.name} data-astro-prefetch>
         <div class="album-img">
          <img class="fade-in" loading="lazy" src={card.imageSrc} alt={card.imageAlt} />
         </div>
         <div class="meta">
-         <span class="meta-title">{card.name}</span>
+         <span class="meta-title">
+          {card.recommended && <span class="pick-badge">Pick</span>}
+          {card.name}
+         </span>
          <span class="meta-date">{card.year}</span>
         </div>
         {card.featured && card.review && <p class="album-review">{card.review}</p>}
        </a>
       ))}
      </div>
-     <a href="/albums/w-hom" class="load-more-btn" data-astro-prefetch>더보기</a>
+     <button type="button" class="load-more-btn" data-load-more-btn>더보기</button>
     </section>
    )
   }
  </div>
 </BaseLayout>
+
+<script src="../scripts/loadMore.js"></script>
 
 <style>
  .albums-page {

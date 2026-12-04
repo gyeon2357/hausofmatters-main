@@ -57,7 +57,7 @@ const nextIndex = (currentIndex - 1 + sameCategory.length) % sameCategory.length
 const nextIssue = sameCategory[nextIndex];
 const nextSlug = nextIssue.data.slug ?? nextIssue.id;
 
-const backHref = issue.data.category === "w-hom" ? "/magazine/w-hom" : issue.data.category === "special" ? "/magazine" : "/magazine/hom";
+const backHref = issue.data.category === "w-hom" ? "/magazine#w-hom" : issue.data.category === "special" ? "/magazine" : "/magazine#hom";
 const seoDescription =
  issue.data.category === "w-hom" ? "해외힙합 매거진 w/HOM" : issue.data.category === "special" ? "Hausofmatters Special Edition" : "한국힙합 매거진 HOM";
 

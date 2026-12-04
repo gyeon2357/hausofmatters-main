@@ -56,21 +56,20 @@ const relatedInterviews = allinterview
 <BaseLayout title={title} description={seoDescription} ogImage={coverSrc || undefined}>
  {
   coverSrc && (
-   <div class="interview-cover">
+   <div class="interview-cover full-bleed">
     <img src={coverSrc} alt={coverAlt} />
    </div>
   )
  }
 
  <header class="interview-header">
-  <p class="interview-label">HAUS OF interview</p>
+  <p class="interview-label">HAUS OF Interview</p>
   <h1>{stageName}</h1>
   <p class="interview-meta">
    <span>{genre}</span>
    <span class="sep">·</span>
    <span>{dateStr}</span>
   </p>
-  <a class="nav-link" href="/interview">Back to Interview</a>
  </header>
 
  <Separator />
@@ -78,7 +77,8 @@ const relatedInterviews = allinterview
  <div class="interview-body">
   <Content />
   <Share title={stageName} />
-  <RelatedGrid title="Related Interview" items={relatedInterviews} />
+  <RelatedGrid title="Other Interview" items={relatedInterviews} />
+  <a class="nav-link interview-back" href="/interview">Back to Interview</a>
  </div>
 </BaseLayout>
 
@@ -103,8 +103,7 @@ const relatedInterviews = allinterview
  }
 
  .interview-label {
-  margin: 0 0 0.5rem;
-  text-transform: uppercase;
+  margin: 0 0 0.15rem;
  }
 
  .interview-header h1 {
@@ -118,8 +117,10 @@ const relatedInterviews = allinterview
   opacity: 0.7;
  }
 
- .interview-header .nav-link {
-  display: inline-block;
+ .interview-back {
+  display: block;
+  width: fit-content;
+  margin: 2.5rem auto 0;
  }
 
  .sep { opacity: 0.5; }
@@ -144,6 +145,7 @@ const relatedInterviews = allinterview
 
  .interview-body :global(p) {
   margin: 0 0 0.75rem;
+  font-size: var(--font-size-base);
   line-height: 1.8;
   letter-spacing: -0.25px;
   padding-left: 0.75rem;
