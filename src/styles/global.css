@@ -804,13 +804,15 @@ dd {
  text-underline-position: under;
 }
 
-/* Full-viewport box, same mechanics as the mobile menu overlay - not a
-   floating "window" (no box-shadow, no capped width). */
+/* Compact panel docked below the banner/topbar, same mechanics as the
+   mobile menu overlay - sized to its own content rather than the full
+   screen (not a floating "window" either: no box-shadow, no capped
+   width). */
 .anchored-panel {
  display: none;
  border: 0;
  margin: 0;
- padding: calc(var(--banner-h) + 4.5rem) 2.5rem 2.5rem;
+ padding: 1.5rem 2.5rem 2.5rem;
  background: var(--color-bg);
  color: var(--color-text);
  font-family: var(--info-font);
@@ -821,11 +823,13 @@ dd {
  display: flex;
  flex-direction: column;
  position: fixed;
- inset: 0;
+ top: calc(var(--banner-h) + var(--mobile-topbar-h));
+ left: 0;
+ right: 0;
  width: 100vw;
- height: 100vh;
  max-width: none;
- max-height: none;
+ height: auto;
+ max-height: calc(100vh - var(--banner-h) - var(--mobile-topbar-h));
  z-index: 200;
 }
 
@@ -839,11 +843,7 @@ dd {
  display: flex;
  align-items: center;
  position: absolute;
- /* The panel itself is inset: 0 (not offset below the banner like the
-    mobile menu), and the banner/popup sits above it (z-index), so
-    without this offset it would cover this button rather than just
-    sitting next to it. */
- top: calc(var(--banner-h) + 1rem);
+ top: 1rem;
  right: 1rem;
  background: none;
  border: none;
@@ -860,7 +860,7 @@ dd {
 
 @media (max-width: 768px) {
  .anchored-panel {
-  padding: calc(var(--banner-h) + 3.75rem) 1.25rem 2.5rem;
+  padding: 1.25rem 1.25rem 2.5rem;
  }
 }
 
