@@ -93,11 +93,13 @@ import SiteMenu from "../components/SiteMenu.astro";
    z-index: 210;
   }
 
-  /* The dialog's own close button (SiteMenu.astro's .site-nav-close) is
-     fixed at this same corner once open, to land at the same spot as
-     the search panel's close button - hide this trigger's own label so
-     the two don't render on top of each other. */
-  #site-menu-open[aria-expanded="true"] {
+  /* Hide the whole Dark/Search/Menu row while either overlay is open -
+     the menu dialog has its own copies of Dark/Search further down its
+     list, and its own close button (SiteMenu.astro's .site-nav-close)
+     is fixed at this same corner once open, landing right on top of
+     this row otherwise. Matches the search panel, which already covers
+     this same row with its own full-width background. */
+  html.overlay-open .mobile-topbar-actions {
    visibility: hidden;
   }
  }

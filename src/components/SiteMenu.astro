@@ -157,7 +157,12 @@ import TextSlider from "../components/TextSlider.astro";
    display: flex;
    flex-direction: column;
    position: fixed;
-   top: calc(var(--banner-h) + var(--mobile-topbar-h));
+   /* -2px: --banner-h/--mobile-topbar-h are JS-measured (ResizeObserver)
+      and can be a hair off from the topbar's actual rendered edge,
+      leaving a sliver of the page visible between them. Overlapping by
+      a couple pixels (hidden under the topbar, which paints above this
+      dialog) guarantees no seam regardless of the measured values. */
+   top: calc(var(--banner-h) + var(--mobile-topbar-h) - 2px);
    left: 0;
    right: 0;
    width: 100vw;
@@ -167,7 +172,7 @@ import TextSlider from "../components/TextSlider.astro";
       for the rare case a long translation makes the list itself taller
       than the viewport. */
    height: auto;
-   max-height: calc(100vh - var(--banner-h) - var(--mobile-topbar-h));
+   max-height: calc(100vh - var(--banner-h) - var(--mobile-topbar-h) + 2px);
    overflow-y: auto;
    z-index: 200;
    padding-top: 0.5rem;
