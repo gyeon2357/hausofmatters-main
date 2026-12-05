@@ -184,9 +184,17 @@ import TextSlider from "../components/TextSlider.astro";
    margin-top: 0;
   }
 
+  /* Fixed to the viewport (not absolute within the dialog), so it lands
+     at the exact same spot as the search panel's close button
+     (.anchored-panel-close) regardless of where the dialog's own box
+     starts - the dialog itself still starts below the topbar so the
+     nav list sits right under it, but the close button doesn't. */
   .site-nav-close {
    display: flex;
    align-items: center;
+   position: fixed;
+   top: calc(var(--banner-h) + 1rem);
+   right: 1rem;
   }
 
   /* Mobile overlay has no logo of its own - the fixed top-bar logo (see
